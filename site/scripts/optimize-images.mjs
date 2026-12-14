@@ -84,7 +84,7 @@ const EXPECTED_SINGLE = [
     { sourceKey: 'toyota-hiace-hero', group: 'hero', slug: 'toyota-hiace-hero', isHero: true },
     { sourceKey: 'toyota-noah-hero', group: 'hero', slug: 'toyota-noah-hero', isHero: true },
     { sourceKey: 'mazda-demio-hero', group: 'hero', slug: 'toyota-vitz-hero', isHero: true },
-    { sourceKey: 'isuzu-fsr-hero', group: 'hero', slug: 'isuzu-fsr-hero', isHero: true, optional: true },
+    { sourceKey: 'isuzu-fsr-truck', group: 'hero', slug: 'isuzu-fsr', isHero: true },
     { sourceKey: 'motorbike-hero', group: 'hero', slug: 'motorbike-hero', isHero: true, optional: true },
 
     // Fleet - Cars

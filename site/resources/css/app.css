@@ -43,32 +43,11 @@ body {
 }
 
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
     outline: 2px solid var(--red-600);
     outline-offset: 2px;
-}
-
-/* Road-marking dashed center-line divider */
-.road-divider-paper {
-    border: 0;
-    height: 3px;
-    background-image: repeating-linear-gradient(
-        90deg,
-        var(--ink) 0 22px,
-        transparent 22px 38px
-    );
-    opacity: 0.22;
-}
-
-.road-divider-ink {
-    border: 0;
-    height: 3px;
-    background-image: repeating-linear-gradient(
-        90deg,
-        #FFFFFF 0 22px,
-        transparent 22px 38px
-    );
-    opacity: 0.35;
 }
 
 /* Plate-style licence class badge */
@@ -82,23 +61,13 @@ button:focus-visible {
     border-radius: 4px;
 }
 
-/* Road-sign style price panel */
-.price-sign {
-    border: 2px solid var(--ink);
-    border-radius: 6px;
-    background-color: #FFFFFF;
+/* Slight photo zoom on hover */
+.photo-zoom img {
+    transition: transform 350ms ease;
 }
 
-/* Subtle fade-in on scroll */
-.reveal {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 450ms ease, transform 450ms ease;
-}
-
-.reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+.photo-zoom:hover img {
+    transform: scale(1.04);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -106,9 +75,11 @@ button:focus-visible {
         scroll-behavior: auto;
     }
 
-    .reveal {
-        opacity: 1;
-        transform: none;
+    .photo-zoom img {
         transition: none;
+    }
+
+    .photo-zoom:hover img {
+        transform: none;
     }
 }

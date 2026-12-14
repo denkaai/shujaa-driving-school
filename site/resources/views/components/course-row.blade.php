@@ -1,89 +1,112 @@
 @props([
     'course',
+    'index' => 0,
     'whatsappNumber',
 ])
 
 @php
+    $isDark = $index % 2 === 1;
+    $photoRight = $index % 2 === 0;
     $waUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($course['whatsapp_message']);
+    $hasImage = file_exists(public_path('images/' . $course['image_slug'] . '-1600.webp'));
+    $img800 = asset('images/' . $course['image_slug'] . '-800.webp');
+    $img1600 = asset('images/' . $course['image_slug'] . '-1600.webp');
 @endphp
 
-<article class="reveal border-t border-[var(--line)] py-8 first:border-t-0">
-    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-        {{-- Class plate + heading --}}
-        <div class="flex items-start gap-4 lg:col-span-4">
-            <div class="class-plate flex h-16 w-16 shrink-0 items-center justify-center text-4xl uppercase sm:h-20 sm:w-20 sm:text-5xl" aria-hidden="true">
-                {{ $course['code'] }}
-            </div>
-            <div>
-                <h3 class="font-display text-2xl font-extrabold uppercase tracking-tight text-[var(--ink)] sm:text-3xl">
-                    {{ $course['name'] }}
-                </h3>
-                <p class="text-base font-semibold text-[var(--green-900)]">
-                    {{ $course['vehicle_type'] }}
-                </p>
-                @if (!empty($course['location_note']))
-                    <p class="mt-2 text-sm text-[var(--ink)]/80">
-                        {{ $course['location_note'] }}
-                    </p>
-                @endif
-            </div>
-        </div>
-
-        {{-- What is included & vehicles --}}
-        <div class="space-y-4 lg:col-span-5">
-            @if (!empty($course['includes']))
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]/65">
-                        What you learn
-                    </p>
-                    <ul class="mt-2 space-y-1.5 text-sm text-[var(--ink)] sm:text-base">
-                        @foreach ($course['includes'] as $item)
-                            <li class="flex items-start gap-2">
-                                <svg class="mt-1 h-4 w-4 shrink-0 text-[var(--green-600)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <path d="M20 6 9 17l-5-5" />
-                                </svg>
-                                <span>{{ $item }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
+<article
+    id="{{ $course['slug'] }}"
+    class="{{ $isDark ? 'bg-[var(--green-900)] text-white' : 'bg-[var(--paper)] text-[var(--ink)]' }} py-12 sm:py-16"
+>
+    <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
+        {{-- Photo (or huge plate letter for Class A if motorbike-hero is not yet in assets/) --}}
+        <div class="{{ $photoRight ? 'lg:order-2' : 'lg:order-1' }} lg:col-span-6">
+            @if ($hasImage)
+                <div class="photo-zoom overflow-hidden rounded border-2 {{ $isDark ? 'border-white/25' : 'border-[var(--ink)]' }} bg-white">
+                    <img
+                        src="{{ $img800 }}"
+                        srcset="{{ $img800 }} 800w, {{ $img1600 }} 1600w"
+                        sizes="(max-width: 1023px) 100vw, 50vw"
+                        width="{{ $course['width'] }}"
+                        height="{{ $course['height'] }}"
+                        loading="lazy"
+                        decoding="async"
+                        alt="{{ $course['image_alt'] }}"
+                        class="aspect-[3/2] w-full object-cover"
+                    >
                 </div>
             @else
-                <p class="text-sm text-[var(--ink)]/80 sm:text-base">
+                <div class="flex aspect-[3/2] w-full items-center justify-center rounded border-2 {{ $isDark ? 'border-white/30 bg-[var(--ink)] text-white' : 'border-[var(--ink)] bg-white text-[var(--ink)]' }}">
+                    <div class="text-center">
+                        <span class="font-display block text-[8rem] font-extrabold leading-none sm:text-[10rem]">
+                            {{ $course['code'] }}
+                        </span>
+                        <span class="mt-2 block text-lg font-semibold {{ $isDark ? 'text-white/80' : 'text-[var(--green-900)]' }}">
+                            {{ $course['name'] }} · {{ $course['vehicle_type'] }}
+                        </span>
+                    </div>
+                </div>
+            @endif
+        </div>
+
+        {{-- Course details --}}
+        <div class="{{ $photoRight ? 'lg:order-1' : 'lg:order-2' }} space-y-6 lg:col-span-6">
+            <div class="flex items-baseline gap-4">
+                <span class="font-display text-7xl font-extrabold leading-none sm:text-8xl {{ $isDark ? 'text-white' : 'text-[var(--green-900)]' }}">
+                    {{ $course['code'] }}
+                </span>
+                <div>
+                    <h3 class="font-display text-3xl font-extrabold sm:text-4xl">
+                        {{ $course['name'] }} — {{ $course['vehicle_type'] }}
+                    </h3>
+                    @if (!empty($course['location_note']))
+                        <p class="mt-1 text-sm {{ $isDark ? 'text-white/80' : 'text-[var(--ink)]/80' }}">
+                            {{ $course['location_note'] }}
+                        </p>
+                    @endif
+                </div>
+            </div>
+
+            @if (!empty($course['includes']))
+                <ul class="grid grid-cols-1 gap-x-6 gap-y-2 border-y {{ $isDark ? 'border-white/20' : 'border-[var(--line)]' }} py-4 text-base sm:grid-cols-2">
+                    @foreach ($course['includes'] as $item)
+                        <li class="{{ $isDark ? 'text-white/95' : 'text-[var(--ink)]' }}">
+                            {{ $item }}
+                        </li>
+                    @endforeach
+                </ul>
+            @else
+                <p class="border-y {{ $isDark ? 'border-white/20 text-white/85' : 'border-[var(--line)] text-[var(--ink)]/85' }} py-4 text-base">
                     Contact us for Class B saloon car fees and training schedule.
                 </p>
             @endif
 
             @if (!empty($course['vehicles']))
-                <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-[var(--ink)]/65">
-                        Train on
-                    </p>
-                    <p class="mt-1 text-sm font-medium text-[var(--ink)]">
-                        {{ implode(' · ', $course['vehicles']) }}
-                    </p>
-                </div>
+                <p class="text-sm font-semibold {{ $isDark ? 'text-white/85' : 'text-[var(--ink)]/85' }}">
+                    Train on: {{ implode(' · ', $course['vehicles']) }}
+                </p>
             @endif
-        </div>
 
-        {{-- Price sign + WhatsApp CTA --}}
-        <div class="flex flex-col items-start gap-3 sm:flex-row sm:items-center lg:col-span-3 lg:flex-col lg:items-end">
-            <x-price-sign
-                :price-label="$course['price_label']"
-                :price-note="$course['price_note'] ?? null"
-                class="w-full sm:w-auto lg:w-full lg:items-end lg:text-right"
-            />
-            <a
-                href="{{ $waUrl }}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex w-full items-center justify-center gap-2 rounded bg-[var(--green-600)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--green-900)] sm:w-auto lg:w-full"
-            >
-                <span>Enrol for {{ $course['name'] }}</span>
-                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
-                </svg>
-            </a>
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
+                <div>
+                    <p class="font-display text-4xl font-extrabold sm:text-5xl">
+                        {{ $course['price_label'] }}
+                    </p>
+                    @if (!empty($course['price_note']))
+                        <p class="text-sm font-medium {{ $isDark ? 'text-white/80' : 'text-[var(--green-900)]' }}">
+                            {{ $course['price_note'] }}
+                        </p>
+                    @endif
+                </div>
+
+                <a
+                    href="{{ $waUrl }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center rounded px-6 py-3.5 text-base font-bold transition {{ $isDark ? 'bg-[var(--red-600)] text-white hover:bg-[#b51116]' : 'bg-[var(--green-600)] text-white hover:bg-[var(--green-900)]' }}"
+                >
+                    Enrol via WhatsApp
+                </a>
+            </div>
         </div>
     </div>
 </article>

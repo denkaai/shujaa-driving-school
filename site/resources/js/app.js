@@ -2,27 +2,36 @@ import Alpine from 'alpinejs';
 import heroSlider from './hero';
 
 window.Alpine = Alpine;
+
 Alpine.data('heroSlider', heroSlider);
+
+Alpine.data('enrolForm', (whatsappNumber) => ({
+    name: '',
+    courseClass: '',
+    startDate: '',
+    error: '',
+
+    submit() {
+        this.error = '';
+
+        const trimmedName = this.name.trim();
+        if (!trimmedName) {
+            this.error = 'Please enter your name.';
+            return;
+        }
+        if (!this.courseClass) {
+            this.error = 'Please select a class or endorsement.';
+            return;
+        }
+        if (!this.startDate) {
+            this.error = 'Please pick your preferred start date.';
+            return;
+        }
+
+        const text = `Hello Shujaa Driving School, my name is ${trimmedName}. I would like to enrol for ${this.courseClass} starting on ${this.startDate}.`;
+        const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+    },
+}));
+
 Alpine.start();
-
-// Subtle reveal-on-scroll (disabled when prefers-reduced-motion is set)
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const revealElements = document.querySelectorAll('.reveal');
-
-if (prefersReducedMotion || !('IntersectionObserver' in window)) {
-    revealElements.forEach((el) => el.classList.add('is-visible'));
-} else {
-    const observer = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
-    );
-
-    revealElements.forEach((el) => observer.observe(el));
-}
