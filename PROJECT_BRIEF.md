@@ -112,7 +112,10 @@ Disabled example entries (auto-skip when source file is missing):
 - `motorbike-hero`: tag `"Class A"`, caption `"Motorbike training"`, `enabled => false`
 
 #### Hero Image Dimensions
-*(To be recorded after running `optimize-images.mjs`)*
+- `toyota-axio-hero`: `1536x1024` (source: `toyota-axio-hero.png`) -> `1536x1024` (`-1920`/`-1600`), `960x640` (`-960`), `800x533` (`-800`)
+- `toyota-hiace-hero`: `1536x1024` (source: `Toyota-hiace -hero.png`) -> `1536x1024`, `960x640`, `800x533`
+- `toyota-noah-hero`: `1536x1024` (source: `Toyota-noah -hero.png`) -> `1536x1024`, `960x640`, `800x533`
+- `toyota-vitz-hero`: `1536x1024` (source: `Mazda-demio - hero.png`) -> `1536x1024`, `960x640`, `800x533`
 
 ### Fleet (`site/config/fleet.php`, widths `1600` & `800`, quality ~80)
 - **Cars**: `toyota-axio`, `toyota-corolla`, `toyota-fielder` (from `toyota-feilder`), `toyota-vitz` (from `Mazda-demio`)
@@ -130,7 +133,7 @@ Disabled example entries (auto-skip when source file is missing):
 - `mitsubishi-fuso-fighter` and `isuzu-fvr-tipper`: show the Kiambu County Government coat of arms (and a Safaricom logo on the Fuso), implying affiliations the school does not have.
 - All vehicle images are AI-generated. Real photos of the actual fleet, one real instructor photo, and the Muguga office should replace them over time.
 - No Class A or Class C slide in the hero yet (needs a clean motorbike image and a Class C truck hero).
-- `shujaa-logo.png` transparency status: *(to be verified during image pipeline)*.
+- `shujaa-logo.png` transparency status: Verified transparent background (`hasAlpha=true`, corner alpha `0`). Trimmed version generated at `public/images/brand/logo-trimmed.webp` (`1095x1216`).
 
 ---
 
@@ -153,11 +156,11 @@ Disabled example entries (auto-skip when source file is missing):
 
 ### Done
 - [x] Step 1 & 2: Initialized `PROJECT_BRIEF.md` and IDE pointer files (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`)
+- [x] Step 3: `git init` at workspace root with `.gitignore` and initial commit
+- [x] Step 4: Created Laravel 13 project inside `site\` (`APP_NAME="Shujaa Driving School"`, SQLite, `Africa/Nairobi`, `en`)
+- [x] Step 5: Installed `sharp`, ran `site/scripts/optimize-images.mjs`, generated WebP assets + favicons, verified logo transparency & hero dimensions
 
 ### Next
-- [ ] Step 3: `git init` at workspace root with `.gitignore` and initial commit
-- [ ] Step 4: Create Laravel project inside `site\` (`APP_NAME="Shujaa Driving School"`, SQLite, `Africa/Nairobi`, `en`)
-- [ ] Step 5: Install `sharp`, write & run `site/scripts/optimize-images.mjs`, generate favicons, record hero dimensions & logo transparency in `PROJECT_BRIEF.md`
 - [ ] Step 6: Create `site/config/school.php`, `site/config/fleet.php`, `site/config/hero.php`
 - [ ] Step 7: Build `resources/views/layouts/app.blade.php`, `resources/views/home.blade.php`, Blade components, `hero.js`, `hero.css`, Tailwind/fonts
 - [ ] Step 8: Run `npm run build` and dev server, verify 375px / 768px / 1440px layouts

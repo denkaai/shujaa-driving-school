@@ -1,0 +1,76 @@
+<?php
+
+// Structured to map cleanly to a future `hero_slides` database table.
+return [
+    'autoplay_ms' => 6000,
+
+    'slides' => [
+        [
+            'slug' => 'toyota-axio-hero',
+            'class_tag' => 'B',
+            'caption' => 'Car training',
+            'alt' => 'Shujaa Driving School Toyota Axio training car with roof L-sign',
+            'object_position_desktop' => '62% 45%',
+            'object_position_mobile' => '68% 50%',
+            'width' => 1536,
+            'height' => 1024,
+            'enabled' => true,
+        ],
+        [
+            'slug' => 'toyota-hiace-hero',
+            'class_tag' => 'D',
+            'caption' => 'PSV training',
+            'alt' => 'Shujaa Driving School Toyota Hiace PSV training minibus',
+            'object_position_desktop' => '62% 45%',
+            'object_position_mobile' => '68% 50%',
+            'width' => 1536,
+            'height' => 1024,
+            'enabled' => true,
+        ],
+        [
+            'slug' => 'toyota-noah-hero',
+            'class_tag' => 'B',
+            'caption' => 'Family minivan training',
+            'alt' => 'Shujaa Driving School Toyota Noah training minivan',
+            'object_position_desktop' => '62% 45%',
+            'object_position_mobile' => '68% 50%',
+            'width' => 1536,
+            'height' => 1024,
+            'enabled' => true,
+        ],
+        [
+            'slug' => 'toyota-vitz-hero',
+            'class_tag' => 'B',
+            'caption' => 'Compact car training',
+            'alt' => 'Shujaa Driving School Toyota Vitz compact training car',
+            'object_position_desktop' => '62% 45%',
+            'object_position_mobile' => '68% 50%',
+            'width' => 1536,
+            'height' => 1024,
+            'enabled' => true,
+        ],
+        // Disabled example entries: auto-skipped if disabled or if source file does not exist.
+        [
+            'slug' => 'isuzu-fsr-hero',
+            'class_tag' => 'C',
+            'caption' => 'Truck training',
+            'alt' => 'Shujaa Driving School Isuzu FSR commercial training truck',
+            'object_position_desktop' => '60% 45%',
+            'object_position_mobile' => '65% 50%',
+            'width' => 1536,
+            'height' => 1024,
+            'enabled' => false,
+        ],
+        [
+            'slug' => 'motorbike-hero',
+            'class_tag' => 'A',
+            'caption' => 'Motorbike training',
+            'alt' => 'Shujaa Driving School Class A training motorbike',
+            'object_position_desktop' => '60% 45%',
+            'object_position_mobile' => '65% 50%',
+            'width' => 1536,
+            'height' => 1024,
+            'enabled' => false,
+        ],
+    ],
+];
