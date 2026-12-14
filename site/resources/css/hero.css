@@ -1,0 +1,114 @@
+.hero-slider {
+    position: relative;
+    height: 78svh;
+    min-height: 480px;
+    overflow: hidden;
+    background-color: var(--green-900);
+}
+
+@media (min-width: 768px) {
+    .hero-slider {
+        height: 88svh;
+        min-height: 560px;
+    }
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 900ms ease;
+    pointer-events: none;
+}
+
+.hero-slide.is-active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.hero-slide-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos-mobile, 68% 50%);
+    transform: scale(1);
+    will-change: transform;
+}
+
+@media (min-width: 768px) {
+    .hero-slide-img {
+        object-position: var(--pos-desktop, 62% 45%);
+    }
+}
+
+.hero-slide.is-active .hero-slide-img {
+    animation: hero-ken-burns var(--slide-duration, 6000ms) linear forwards;
+}
+
+.hero-slider.is-paused .hero-slide.is-active .hero-slide-img {
+    animation-play-state: paused;
+}
+
+@keyframes hero-ken-burns {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.06);
+    }
+}
+
+/* Solid #0B3D20 overlay at 55% opacity (no gradients) */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background-color: rgba(11, 61, 32, 0.55);
+    pointer-events: none;
+}
+
+/* Subtle solid ink layer behind text block for reliable contrast */
+.hero-text-panel {
+    background-color: rgba(18, 22, 20, 0.45);
+    border-left: 4px solid var(--red-600);
+}
+
+/* Segmented road-marking progress bar */
+.hero-progress-fill {
+    width: 0%;
+    height: 100%;
+    background-color: #FFFFFF;
+}
+
+.hero-progress-btn.is-active .hero-progress-fill {
+    animation: hero-progress var(--slide-duration, 6000ms) linear forwards;
+}
+
+.hero-slider.is-paused .hero-progress-btn.is-active .hero-progress-fill {
+    animation-play-state: paused;
+}
+
+@keyframes hero-progress {
+    from {
+        width: 0%;
+    }
+    to {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-slide {
+        transition: none;
+    }
+
+    .hero-slide.is-active .hero-slide-img {
+        animation: none;
+        transform: scale(1);
+    }
+
+    .hero-progress-btn.is-active .hero-progress-fill {
+        animation: none;
+        width: 100%;
+    }
+}

@@ -1,9 +1,114 @@
 @import 'tailwindcss';
+@import '@fontsource/barlow/400.css';
+@import '@fontsource/barlow/500.css';
+@import '@fontsource/barlow/600.css';
+@import '@fontsource/barlow-condensed/700.css';
+@import '@fontsource/barlow-condensed/800.css';
+@import './hero.css';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+:root {
+    --green-900: #0B3D20;
+    --green-600: #0F7B3A;
+    --red-600: #D4161C;
+    --ink: #121614;
+    --paper: #F5F2EA;
+    --line: #DAD5C8;
+}
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Barlow Condensed', ui-sans-serif, system-ui, sans-serif;
+    --color-green-900: #0B3D20;
+    --color-green-600: #0F7B3A;
+    --color-red-600: #D4161C;
+    --color-ink: #121614;
+    --color-paper: #F5F2EA;
+    --color-line: #DAD5C8;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--paper);
+    color: var(--ink);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--paper);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--red-600);
+    outline-offset: 2px;
+}
+
+/* Road-marking dashed center-line divider */
+.road-divider-paper {
+    border: 0;
+    height: 3px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0 22px,
+        transparent 22px 38px
+    );
+    opacity: 0.22;
+}
+
+.road-divider-ink {
+    border: 0;
+    height: 3px;
+    background-image: repeating-linear-gradient(
+        90deg,
+        #FFFFFF 0 22px,
+        transparent 22px 38px
+    );
+    opacity: 0.35;
+}
+
+/* Plate-style licence class badge */
+.class-plate {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1;
+    border: 2px solid var(--ink);
+    background-color: #FFFFFF;
+    color: var(--ink);
+    border-radius: 4px;
+}
+
+/* Road-sign style price panel */
+.price-sign {
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    background-color: #FFFFFF;
+}
+
+/* Subtle fade-in on scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 450ms ease, transform 450ms ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
