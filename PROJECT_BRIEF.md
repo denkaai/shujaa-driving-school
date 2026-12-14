@@ -159,9 +159,12 @@ Disabled example entries (auto-skip when source file is missing):
 - [x] Step 3: `git init` at workspace root with `.gitignore` and initial commit
 - [x] Step 4: Created Laravel 13 project inside `site\` (`APP_NAME="Shujaa Driving School"`, SQLite, `Africa/Nairobi`, `en`)
 - [x] Step 5: Installed `sharp`, ran `site/scripts/optimize-images.mjs`, generated WebP assets + favicons, verified logo transparency & hero dimensions
+- [x] Step 6: Created `site/config/school.php`, `site/config/fleet.php`, `site/config/hero.php`
+- [x] Step 7: Built `resources/views/layouts/app.blade.php`, `resources/views/home.blade.php`, Blade components (`hero-slider`, `course-row`, `fleet-item`, `price-sign`, `ntsa-badge`), `hero.js`, `hero.css`, and Tailwind + self-hosted Barlow/Barlow Condensed fonts
+- [x] Step 8: Built production Vite assets (`npm run build`) and verified HTTP 200 rendered HTML on `http://127.0.0.1:8000` (note: live Chrome DevTools visual check at 375px/768px/1440px could not connect because Chrome remote debugging was not enabled)
 
 ### Next
-- [ ] Step 6: Create `site/config/school.php`, `site/config/fleet.php`, `site/config/hero.php`
-- [ ] Step 7: Build `resources/views/layouts/app.blade.php`, `resources/views/home.blade.php`, Blade components, `hero.js`, `hero.css`, Tailwind/fonts
-- [ ] Step 8: Run `npm run build` and dev server, verify 375px / 768px / 1440px layouts
-- [ ] Step 9: Update `PROJECT_BRIEF.md` checklist and final Phase 1 commit
+- [ ] Review rendered homepage in browser at 375px, 768px, and 1440px widths
+- [ ] Resolve Open Questions in Section 8 with client (Class B price, main phone number confirmation, Noah/Vitz/tuk-tuk classes, real photos, Google Business Profile link)
+- [ ] Replace placeholder images listed in Section 7 before launch
+- [ ] Phase 2: Enquiry/booking form + Filament admin panel (do not start until Phase 1 review is approved)
