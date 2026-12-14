@@ -1,0 +1,38 @@
+# Project assets (kept out of git)
+assets/
+
+# Dependencies & environment
+/site/vendor/
+/site/node_modules/
+/site/.env
+/site/.env.backup
+/site/.env.production
+/site/.phpunit.result.cache
+
+# Laravel standard ignores
+/site/public/build/
+/site/public/hot
+/site/public/storage
+/site/storage/*.key
+/site/storage/app/*
+!/site/storage/app/.gitignore
+/site/storage/framework/cache/*
+!/site/storage/framework/cache/.gitignore
+/site/storage/framework/sessions/*
+!/site/storage/framework/sessions/.gitignore
+/site/storage/framework/testing/*
+!/site/storage/framework/testing/.gitignore
+/site/storage/framework/views/*
+!/site/storage/framework/views/.gitignore
+/site/storage/logs/*
+!/site/storage/logs/.gitignore
+/site/bootstrap/cache/*
+!/site/bootstrap/cache/.gitignore
+/site/database/*.sqlite
+/site/database/*.sqlite-journal
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
