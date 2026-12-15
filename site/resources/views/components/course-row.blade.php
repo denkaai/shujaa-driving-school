@@ -67,31 +67,13 @@
             </div>
 
             @if (!empty($course['includes']))
-                <div class="flex flex-col gap-4 border-y {{ $isDark ? 'border-white/20' : 'border-[var(--line)]' }} py-4 sm:flex-row sm:items-center sm:justify-between">
-                    <ul class="grid flex-1 grid-cols-1 gap-x-6 gap-y-2 text-base sm:grid-cols-2">
-                        @foreach ($course['includes'] as $item)
-                            <li class="{{ $isDark ? 'text-white/95' : 'text-[var(--ink)]' }}">
-                                {{ $item }}
-                            </li>
-                        @endforeach
-                    </ul>
-
-                    @if (in_array($course['code'], ['C', 'D'], true) && file_exists(public_path('images/training/defensive-driving-800.webp')))
-                        <div class="w-36 shrink-0 overflow-hidden rounded border {{ $isDark ? 'border-white/25' : 'border-[var(--ink)]' }} bg-white">
-                            <img
-                                src="{{ asset('images/training/defensive-driving-800.webp') }}"
-                                srcset="{{ asset('images/training/defensive-driving-800.webp') }} 800w, {{ asset('images/training/defensive-driving-1600.webp') }} 1600w"
-                                sizes="144px"
-                                width="800"
-                                height="533"
-                                loading="lazy"
-                                decoding="async"
-                                alt="Car with front-end crash damage"
-                                class="aspect-[3/2] w-full object-cover"
-                            >
-                        </div>
-                    @endif
-                </div>
+                <ul class="grid grid-cols-1 gap-x-6 gap-y-2 border-y {{ $isDark ? 'border-white/20' : 'border-[var(--line)]' }} py-4 text-base sm:grid-cols-2">
+                    @foreach ($course['includes'] as $item)
+                        <li class="{{ $isDark ? 'text-white/95' : 'text-[var(--ink)]' }}">
+                            {{ $item }}
+                        </li>
+                    @endforeach
+                </ul>
             @else
                 <p class="border-y {{ $isDark ? 'border-white/20 text-white/85' : 'border-[var(--line)] text-[var(--ink)]/85' }} py-4 text-base">
                     Contact us for Class B saloon car fees and training schedule.
@@ -116,14 +98,22 @@
                     @endif
                 </div>
 
-                <a
-                    href="{{ $waUrl }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center rounded px-6 py-3.5 text-base font-bold transition {{ $isDark ? 'bg-[var(--red-600)] text-white hover:bg-[#b51116]' : 'bg-[var(--green-600)] text-white hover:bg-[var(--green-900)]' }}"
-                >
-                    Enrol via WhatsApp
-                </a>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a
+                        href="{{ route('courses.show', $course['slug']) }}"
+                        class="inline-flex items-center rounded border-2 px-5 py-3 text-base font-bold transition {{ $isDark ? 'border-white text-white hover:bg-white hover:text-[var(--ink)]' : 'border-[var(--ink)] text-[var(--ink)] hover:bg-[var(--ink)] hover:text-white' }}"
+                    >
+                        View {{ $course['name'] }}
+                    </a>
+                    <a
+                        href="{{ $waUrl }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center rounded px-6 py-3.5 text-base font-bold transition {{ $isDark ? 'bg-[var(--red-600)] text-white hover:bg-[#b51116]' : 'bg-[var(--green-600)] text-white hover:bg-[var(--green-900)]' }}"
+                    >
+                        Enrol via WhatsApp
+                    </a>
+                </div>
             </div>
         </div>
     </div>

@@ -45,7 +45,7 @@
                     WhatsApp us
                 </a>
                 <a
-                    href="#courses"
+                    href="{{ route('courses.index') }}"
                     class="inline-flex items-center rounded border-2 border-white px-6 py-3 text-base font-bold text-white transition hover:bg-white hover:text-[var(--ink)]"
                 >
                     See courses
