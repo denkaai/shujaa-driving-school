@@ -193,9 +193,22 @@
                         <p class="mt-1 text-sm text-white/80">
                             {{ $school['taglines'][1] }}
                         </p>
-                        <p class="mt-1 text-sm font-semibold text-white/90">
-                            {{ $school['badge'] }}
-                        </p>
+                        <div class="mt-2 flex items-center gap-2.5">
+                            @if (file_exists(public_path('images/brand/ntsa-certified-800.webp')))
+                                <img
+                                    src="{{ asset('images/brand/ntsa-certified-800.webp') }}"
+                                    alt="NTSA Approved certification seal"
+                                    width="192"
+                                    height="192"
+                                    loading="lazy"
+                                    decoding="async"
+                                    class="h-10 w-10 shrink-0 rounded bg-white object-contain p-0.5"
+                                >
+                            @endif
+                            <p class="text-sm font-semibold text-white/90">
+                                {{ $school['badge'] }}
+                            </p>
+                        </div>
                     </div>
                 </div>
 

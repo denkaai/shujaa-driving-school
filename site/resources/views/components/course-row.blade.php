@@ -67,13 +67,31 @@
             </div>
 
             @if (!empty($course['includes']))
-                <ul class="grid grid-cols-1 gap-x-6 gap-y-2 border-y {{ $isDark ? 'border-white/20' : 'border-[var(--line)]' }} py-4 text-base sm:grid-cols-2">
-                    @foreach ($course['includes'] as $item)
-                        <li class="{{ $isDark ? 'text-white/95' : 'text-[var(--ink)]' }}">
-                            {{ $item }}
-                        </li>
-                    @endforeach
-                </ul>
+                <div class="flex flex-col gap-4 border-y {{ $isDark ? 'border-white/20' : 'border-[var(--line)]' }} py-4 sm:flex-row sm:items-center sm:justify-between">
+                    <ul class="grid flex-1 grid-cols-1 gap-x-6 gap-y-2 text-base sm:grid-cols-2">
+                        @foreach ($course['includes'] as $item)
+                            <li class="{{ $isDark ? 'text-white/95' : 'text-[var(--ink)]' }}">
+                                {{ $item }}
+                            </li>
+                        @endforeach
+                    </ul>
+
+                    @if (in_array($course['code'], ['C', 'D'], true) && file_exists(public_path('images/training/defensive-driving-800.webp')))
+                        <div class="w-36 shrink-0 overflow-hidden rounded border {{ $isDark ? 'border-white/25' : 'border-[var(--ink)]' }} bg-white">
+                            <img
+                                src="{{ asset('images/training/defensive-driving-800.webp') }}"
+                                srcset="{{ asset('images/training/defensive-driving-800.webp') }} 800w, {{ asset('images/training/defensive-driving-1600.webp') }} 1600w"
+                                sizes="144px"
+                                width="800"
+                                height="533"
+                                loading="lazy"
+                                decoding="async"
+                                alt="Car with front-end crash damage"
+                                class="aspect-[3/2] w-full object-cover"
+                            >
+                        </div>
+                    @endif
+                </div>
             @else
                 <p class="border-y {{ $isDark ? 'border-white/20 text-white/85' : 'border-[var(--line)] text-[var(--ink)]/85' }} py-4 text-base">
                     Contact us for Class B saloon car fees and training schedule.

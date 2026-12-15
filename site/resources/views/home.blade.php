@@ -342,25 +342,63 @@
                 How it works
             </h2>
 
-            <ol class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($school['how_it_works'] as $step)
-                    <li class="border-t-2 border-white/35 pt-4">
-                        <span class="font-display text-3xl font-extrabold text-[var(--red-600)]">
-                            {{ $step['number'] }}
-                        </span>
-                        <h3 class="font-display mt-1 text-2xl font-extrabold text-white">
-                            {{ $step['title'] }}
-                        </h3>
-                        <p class="mt-2 text-sm text-white/85 sm:text-base">
-                            {{ $step['detail'] }}
-                        </p>
-                    </li>
-                @endforeach
-            </ol>
+            <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+                <div class="lg:col-span-7">
+                    <ol class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                        @foreach ($school['how_it_works'] as $step)
+                            <li class="border-t-2 border-white/35 pt-4">
+                                <span class="font-display text-3xl font-extrabold text-[var(--red-600)]">
+                                    {{ $step['number'] }}
+                                </span>
+                                <h3 class="font-display mt-1 text-2xl font-extrabold text-white">
+                                    {{ $step['title'] }}
+                                </h3>
+                                <p class="mt-2 text-sm text-white/85 sm:text-base">
+                                    {{ $step['detail'] }}
+                                </p>
+                            </li>
+                        @endforeach
+                    </ol>
 
-            <p class="mt-10 max-w-3xl border-l-4 border-[var(--red-600)] pl-4 text-base text-white/95 sm:text-lg">
-                {{ $school['why_shujaa_paragraph'] }}
-            </p>
+                    <p class="mt-8 max-w-2xl border-l-4 border-[var(--red-600)] pl-4 text-base text-white/95 sm:text-lg">
+                        {{ $school['why_shujaa_paragraph'] }}
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1">
+                    @if (file_exists(public_path('images/training/theory-board-800.webp')))
+                        <div class="photo-zoom overflow-hidden rounded border-2 border-white/25 bg-[var(--ink)]">
+                            <img
+                                src="{{ asset('images/training/theory-board-800.webp') }}"
+                                srcset="{{ asset('images/training/theory-board-800.webp') }} 800w, {{ asset('images/training/theory-board-1600.webp') }} 1600w"
+                                sizes="(max-width: 1023px) 100vw, 40vw"
+                                width="1600"
+                                height="1000"
+                                loading="lazy"
+                                decoding="async"
+                                alt="Learners practising road rules on a model town board"
+                                class="aspect-[16/10] w-full object-cover"
+                            >
+                        </div>
+                    @endif
+
+                    @if (file_exists(public_path('images/training/driving-simulator-800.webp')))
+                        <div class="photo-zoom overflow-hidden rounded border-2 border-white/25 bg-[var(--ink)]">
+                            <img
+                                src="{{ asset('images/training/driving-simulator-800.webp') }}"
+                                srcset="{{ asset('images/training/driving-simulator-800.webp') }} 800w, {{ asset('images/training/driving-simulator-1600.webp') }} 1600w"
+                                sizes="(max-width: 1023px) 100vw, 40vw"
+                                width="1600"
+                                height="980"
+                                loading="lazy"
+                                decoding="async"
+                                alt="Driving simulator with three screens"
+                                class="aspect-[16/10] w-full object-cover"
+                            >
+                        </div>
+                    @endif
+                </div>
+            </div>
         </div>
     </section>
 

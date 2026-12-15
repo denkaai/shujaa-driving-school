@@ -88,11 +88,17 @@
 ## 6. Image Mapping & Hero Dimensions
 - **Logo**: `assets/shujaa-logo.png` (`1286x1223`, transparent background verified) -> `public/images/brand/logo-trimmed.webp` (`1095x1216`).
 - **Hero** (`public/images/hero/`, widths `1920` & `960` without enlargement):
-  - `motorbike-hero`: missing in `assets/` (auto-skipped)
+  - `motorbike-hero`: `1536x1024` (from `Motorbike-hero.png`)
   - `toyota-axio-hero`: `1536x1024`
   - `isuzu-fsr`: `1536x1024` (from `Isuzu FSR Truck.png`)
   - `toyota-hiace-hero`: `1536x1024`
   - `toyota-vitz-hero`: `1536x1024` (from `Mazda-demio - hero.png`)
+
+### Replace Before Launch (Source and Permission Unconfirmed)
+- `theory-board` (`assets/theory-board.jpg`, `1920x1200`): source and permission unconfirmed.
+- `driving-simulator` (`assets/driving-simulator.jpg`, `5801x3554`): source and permission unconfirmed.
+- `defensive-driving` (not yet in `assets/`, optional in script): source and permission unconfirmed.
+- `ntsa-certified` (`assets/ntsa-certified.jpg`, `192x192`): source and permission unconfirmed.
 
 ---
 
@@ -115,10 +121,11 @@
 
 ### Done
 - [x] Initialized repo, `PROJECT_BRIEF.md`, IDE pointers, Laravel 13 (`site/`), image pipeline, and initial Phase 1 draft
-- [x] Redesigned homepage layout & motion: split hero (solid green left / clean photo slider right, mobile photo on top, `isuzu-fsr` Class C slide added), 4-tile class picker, "Where are you starting from?" panels, fees table, alternating paper/dark-green courses, 4x2/2x2 fleet grid (hiding tuk-tuks & flagged images), how-it-works + Why Shujaa paragraph, enrol-to-WhatsApp form, FAQ accordion, Find us, and mobile fixed Call/WhatsApp bar
-- [x] Ran `npm run build`, verified HTTP 200, all 13 anchor targets, 15 unique image URLs, and inspected headless Chrome screenshots at `1366px` and `375px`
+- [x] Redesigned homepage layout & motion: split hero, 4-tile class picker, "Where are you starting from?" panels, fees table, alternating paper/dark-green courses, 4x2/2x2 fleet grid, how-it-works + Why Shujaa paragraph, enrol-to-WhatsApp form, FAQ accordion, Find us, and mobile fixed Call/WhatsApp bar
+- [x] Added `Motorbike-hero.png`, `theory-board.jpg`, `driving-simulator.jpg`, `ntsa-certified.jpg` (and optional `defensive-driving` hook) to `optimize-images.mjs`, placed them in the requested sections, listed the 4 under "Replace Before Launch", and verified 1366px & 375px screenshots
 
 ### Next
-- [ ] Supply `assets/Motorbike-hero.png` for Class A hero slide & course photo
+- [ ] Supply `defensive-driving` image in `assets/` and re-run `npm run images`
+- [ ] Replace unconfirmed-source images (`theory-board`, `driving-simulator`, `defensive-driving`, `ntsa-certified`) before launch
 - [ ] Resolve Open Questions in Section 7 with client (Class B fee, main phone number, real fleet/office/instructor photos, hidden config fields)
 - [ ] Phase 2: Enquiry/booking form saved to DB + Filament admin panel (do not start until Phase 1 review is approved)

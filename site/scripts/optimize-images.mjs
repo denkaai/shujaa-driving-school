@@ -78,6 +78,12 @@ const EXPECTED_SINGLE = [
     // Brand
     { sourceKey: 'shujaa-logo', group: 'brand', slug: 'logo', isLogo: true },
     { sourceKey: 'shujaa-favicon', group: 'brand', slug: 'favicon', isFavicon: true },
+    { sourceKey: 'ntsa-certified', group: 'brand', slug: 'ntsa-certified', optional: true },
+
+    // Training & support visuals
+    { sourceKey: 'theory-board', group: 'training', slug: 'theory-board', optional: true },
+    { sourceKey: 'driving-simulator', group: 'training', slug: 'driving-simulator', optional: true },
+    { sourceKey: 'defensive-driving', group: 'training', slug: 'defensive-driving', optional: true },
 
     // Hero (1920, 960, 1600, 800)
     { sourceKey: 'toyota-axio-hero', group: 'hero', slug: 'toyota-axio-hero', isHero: true },
