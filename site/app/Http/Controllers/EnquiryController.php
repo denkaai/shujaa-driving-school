@@ -41,11 +41,13 @@ class EnquiryController extends Controller
                 ->withInput();
         }
 
+        $isShort = $request->boolean('short_form');
+
         $validated = $request->validate([
             'full_name' => ['required', 'string', 'max:120'],
             'phone' => ['required', 'string', 'max:30'],
             'email' => ['nullable', 'email', 'max:150'],
-            'course_class' => ['required', 'in:Class A,Class B,Class C,Class D,Endorsement,Not sure'],
+            'course_class' => [$isShort ? 'nullable' : 'required', 'in:Class A,Class B,Class C,Class D,Endorsement,Not sure'],
             'preferred_start' => ['nullable', 'date'],
             'message' => ['nullable', 'string', 'max:1000'],
             'consent' => ['accepted'],
@@ -57,7 +59,7 @@ class EnquiryController extends Controller
             'full_name' => $validated['full_name'],
             'phone' => $validated['phone'],
             'email' => $validated['email'] ?? null,
-            'course_class' => $validated['course_class'],
+            'course_class' => $validated['course_class'] ?? 'General enquiry',
             'preferred_start' => $validated['preferred_start'] ?? null,
             'message' => $validated['message'] ?? null,
             'consent' => true,

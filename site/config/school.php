@@ -91,7 +91,7 @@ return [
             'price_label' => 'KSh 6,000',
             'price_note' => '2 hours per class',
             'location_note' => 'Lessons take place at Thika (Gatuanyaga), along Thika-Garissa Road.',
-            'image_slug' => 'hero/motorbike-hero',
+            'image_slug' => 'hero/motorbike-clean-hero',
             'image_alt' => 'Shujaa Driving School Class A training motorbike',
             'width' => 1536,
             'height' => 1024,

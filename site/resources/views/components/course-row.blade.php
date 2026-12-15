@@ -18,7 +18,6 @@
     class="{{ $isDark ? 'bg-[var(--green-900)] text-white' : 'bg-[var(--paper)] text-[var(--ink)]' }} py-12 sm:py-16"
 >
     <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-        {{-- Photo (or huge plate letter for Class A if motorbike-hero is not yet in assets/) --}}
         <div class="{{ $photoRight ? 'lg:order-2' : 'lg:order-1' }} lg:col-span-6">
             @if ($hasImage)
                 <div class="photo-zoom overflow-hidden rounded border-2 {{ $isDark ? 'border-white/25' : 'border-[var(--ink)]' }} bg-white">

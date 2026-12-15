@@ -138,7 +138,13 @@
                 @endforeach
             </nav>
 
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-3">
+                <a
+                    href="{{ $school['phone_href'] }}"
+                    class="hidden text-sm font-bold text-[var(--ink)] hover:text-[var(--green-600)] xl:inline-flex"
+                >
+                    {{ $school['phone_display'] }}
+                </a>
                 <a
                     href="{{ $waHref }}"
                     target="_blank"
@@ -196,8 +202,8 @@
         @yield('content')
     </main>
 
-    {{-- Footer (extra bottom padding on mobile & desktop so floating Call/WhatsApp buttons never cover content) --}}
-    <footer class="bg-[var(--ink)] text-white pb-24 md:pb-20">
+    {{-- Footer (extra bottom padding on mobile so fixed bar never covers content) --}}
+    <footer id="site-footer" class="bg-[var(--ink)] text-white pb-24 md:pb-12">
         <div class="mx-auto max-w-6xl px-4 pt-12 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 gap-8 md:grid-cols-4">
                 <div class="flex items-start gap-3 md:col-span-2">
@@ -273,7 +279,7 @@
         </div>
     </footer>
 
-    {{-- Floating Call & WhatsApp buttons on every page --}}
+    {{-- Mobile-only fixed bottom bar: Call + WhatsApp --}}
     <div class="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t-2 border-[var(--ink)] bg-[var(--paper)] md:hidden">
         <a
             href="{{ $school['phone_href'] }}"
@@ -291,20 +297,29 @@
         </a>
     </div>
 
-    <div class="fixed right-5 bottom-5 z-50 hidden items-center gap-2.5 md:flex">
-        <a
-            href="{{ $school['phone_href'] }}"
-            class="rounded border-2 border-white bg-[var(--ink)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--green-900)]"
-        >
-            Call {{ $school['phone_display'] }}
-        </a>
+    {{-- Desktop-only single 52px WhatsApp button at bottom right, hidden when footer is visible --}}
+    <div
+        x-data="{ footerVisible: false }"
+        x-init="(() => {
+            const footer = document.getElementById('site-footer');
+            if (!footer || !('IntersectionObserver' in window)) return;
+            const obs = new IntersectionObserver((entries) => {
+                footerVisible = entries[0].isIntersecting;
+            }, { threshold: 0.05 });
+            obs.observe(footer);
+        })()"
+        x-show="!footerVisible"
+        x-transition.opacity
+        class="fixed right-5 bottom-5 z-50 hidden md:block"
+    >
         <a
             href="{{ $waHref }}"
             target="_blank"
             rel="noopener noreferrer"
-            class="rounded border-2 border-white bg-[var(--green-600)] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[var(--green-900)]"
+            aria-label="WhatsApp Shujaa Driving School"
+            class="inline-flex h-[52px] items-center justify-center rounded border-2 border-white bg-[var(--green-600)] px-5 text-sm font-bold text-white transition hover:bg-[var(--green-900)]"
         >
-            WhatsApp us
+            WhatsApp
         </a>
     </div>
 </body>

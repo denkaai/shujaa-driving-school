@@ -1,9 +1,13 @@
 @props([
     'action' => route('enrol.submit'),
+    'short' => false,
 ])
 
 <form method="POST" action="{{ $action }}" novalidate class="space-y-5 rounded border-2 border-[var(--ink)] bg-white p-5 sm:p-8">
     @csrf
+    @if ($short)
+        <input type="hidden" name="short_form" value="1">
+    @endif
 
     {{-- Honeypot & minimum-time protection --}}
     <div aria-hidden="true" class="hidden">
@@ -73,43 +77,45 @@
         </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <div>
-            <label for="course_class" class="block text-sm font-bold text-[var(--ink)]">
-                Class / Service <span class="text-[var(--red-600)]">*</span>
-            </label>
-            <select
-                id="course_class"
-                name="course_class"
-                required
-                class="mt-1.5 w-full rounded border-2 {{ $errors->has('course_class') ? 'border-[var(--red-600)]' : 'border-[var(--line)]' }} bg-[var(--paper)]/40 px-4 py-3 text-base text-[var(--ink)] focus:border-[var(--green-900)]"
-            >
-                <option value="">Select a class</option>
-                @foreach (['Class A', 'Class B', 'Class C', 'Class D', 'Endorsement', 'Not sure'] as $option)
-                    <option value="{{ $option }}" @selected(old('course_class') === $option)>{{ $option }}</option>
-                @endforeach
-            </select>
-            @error('course_class')
-                <p class="mt-1 text-sm font-semibold text-[var(--red-600)]">{{ $message }}</p>
-            @enderror
-        </div>
+    @if (! $short)
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+                <label for="course_class" class="block text-sm font-bold text-[var(--ink)]">
+                    Class / Service <span class="text-[var(--red-600)]">*</span>
+                </label>
+                <select
+                    id="course_class"
+                    name="course_class"
+                    required
+                    class="mt-1.5 w-full rounded border-2 {{ $errors->has('course_class') ? 'border-[var(--red-600)]' : 'border-[var(--line)]' }} bg-[var(--paper)]/40 px-4 py-3 text-base text-[var(--ink)] focus:border-[var(--green-900)]"
+                >
+                    <option value="">Select a class</option>
+                    @foreach (['Class A', 'Class B', 'Class C', 'Class D', 'Endorsement', 'Not sure'] as $option)
+                        <option value="{{ $option }}" @selected(old('course_class') === $option)>{{ $option }}</option>
+                    @endforeach
+                </select>
+                @error('course_class')
+                    <p class="mt-1 text-sm font-semibold text-[var(--red-600)]">{{ $message }}</p>
+                @enderror
+            </div>
 
-        <div>
-            <label for="preferred_start" class="block text-sm font-bold text-[var(--ink)]">
-                Preferred start (optional)
-            </label>
-            <input
-                id="preferred_start"
-                name="preferred_start"
-                type="date"
-                value="{{ old('preferred_start') }}"
-                class="mt-1.5 w-full rounded border-2 {{ $errors->has('preferred_start') ? 'border-[var(--red-600)]' : 'border-[var(--line)]' }} bg-[var(--paper)]/40 px-4 py-3 text-base text-[var(--ink)] focus:border-[var(--green-900)]"
-            >
-            @error('preferred_start')
-                <p class="mt-1 text-sm font-semibold text-[var(--red-600)]">{{ $message }}</p>
-            @enderror
+            <div>
+                <label for="preferred_start" class="block text-sm font-bold text-[var(--ink)]">
+                    Preferred start (optional)
+                </label>
+                <input
+                    id="preferred_start"
+                    name="preferred_start"
+                    type="date"
+                    value="{{ old('preferred_start') }}"
+                    class="mt-1.5 w-full rounded border-2 {{ $errors->has('preferred_start') ? 'border-[var(--red-600)]' : 'border-[var(--line)]' }} bg-[var(--paper)]/40 px-4 py-3 text-base text-[var(--ink)] focus:border-[var(--green-900)]"
+                >
+                @error('preferred_start')
+                    <p class="mt-1 text-sm font-semibold text-[var(--red-600)]">{{ $message }}</p>
+                @enderror
+            </div>
         </div>
-    </div>
+    @endif
 
     <div>
         <label for="message" class="block text-sm font-bold text-[var(--ink)]">

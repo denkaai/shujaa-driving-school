@@ -7,12 +7,12 @@ return [
 
     'slides' => [
         [
-            'slug' => 'motorbike-hero',
+            'slug' => 'motorbike-clean-hero',
             'class_tag' => 'A',
             'caption' => 'Motorbike training',
             'alt' => 'Shujaa Driving School Class A training motorbike',
-            'object_position_desktop' => '50% 50%',
-            'object_position_mobile' => '50% 50%',
+            'object_position_desktop' => '70% 50%',
+            'object_position_mobile' => '65% 50%',
             'width' => 1536,
             'height' => 1024,
             'enabled' => true,

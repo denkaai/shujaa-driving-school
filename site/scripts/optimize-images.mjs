@@ -91,7 +91,14 @@ const EXPECTED_SINGLE = [
     { sourceKey: 'toyota-noah-hero', group: 'hero', slug: 'toyota-noah-hero', isHero: true },
     { sourceKey: 'mazda-demio-hero', group: 'hero', slug: 'toyota-vitz-hero', isHero: true },
     { sourceKey: 'isuzu-fsr-truck', group: 'hero', slug: 'isuzu-fsr', isHero: true },
-    { sourceKey: 'motorbike-hero', group: 'hero', slug: 'motorbike-hero', isHero: true, optional: true },
+    { sourceKey: 'motorbike-clean-hero', group: 'hero', slug: 'motorbike-clean-hero', isHero: true },
+    { sourceKey: 'hero-courses', group: 'hero', slug: 'hero-courses', isHero: true, optional: true },
+    { sourceKey: 'hero-fees', group: 'hero', slug: 'hero-fees', isHero: true, optional: true },
+    { sourceKey: 'hero-endorsement', group: 'hero', slug: 'hero-endorsement', isHero: true, optional: true },
+    { sourceKey: 'hero-fleet', group: 'hero', slug: 'hero-fleet', isHero: true, optional: true },
+    { sourceKey: 'hero-enrol', group: 'hero', slug: 'hero-enrol', isHero: true, optional: true },
+    { sourceKey: 'hero-faq', group: 'hero', slug: 'hero-faq', isHero: true, optional: true },
+    { sourceKey: 'hero-contact', group: 'hero', slug: 'hero-contact', isHero: true, optional: true },
 
     // Fleet - Cars
     { sourceKey: 'toyota-axio', group: 'cars', slug: 'toyota-axio' },

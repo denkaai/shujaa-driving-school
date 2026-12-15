@@ -71,11 +71,12 @@
 
 ---
 
-## 7. Replace Before Launch
-- All vehicle images are AI-generated; replace with real photos of the actual Shujaa fleet, instructors, and Muguga/Gatuanyaga offices over time.
-- `theory-board` (`assets/theory-board.jpg`) and `driving-simulator` (`assets/driving-simulator.jpg`): need confirmation of source, permission, and ownership.
-- `ntsa-certified` (`assets/ntsa-certified.jpg`): source and permission unconfirmed (`show_ntsa_logo` stays `false` until owner confirms).
-- The poster truck shows `www.shujaadrivingschool.co.ke` — confirm the domain with the client.
+- **Replace Before Launch**:
+  - All vehicle images are AI-generated; replace with real photos of the actual Shujaa fleet, instructors, and Muguga/Gatuanyaga offices over time.
+  - `Motorbike-clean-hero` livery does not match the posters.
+  - `theory-board` (`assets/theory-board.jpg`) and `driving-simulator` (`assets/driving-simulator.jpg`): need confirmation of source, permission, and ownership.
+  - `ntsa-certified` (`assets/ntsa-certified.jpg`): source and permission unconfirmed (`show_ntsa_logo` stays `false` until owner confirms).
+  - The poster truck shows `www.shujaadrivingschool.co.ke` — confirm the domain with the client.
 
 ---
 
@@ -96,7 +97,10 @@
 - [x] Stage 2: Created `enquiries` migration & `Enquiry` model, `EnquirySubmitted` mailable (`New enquiry: [class] - [name]`, `Reply-To`), `<x-enquiry-form>` on `/enrol` and `/contact` with honeypot, 2-second minimum-time check, `throttle:5,1` rate limit, `/enrol/thank-you` with prefilled WhatsApp button, and `site/README.md` SMTP/Gmail setup docs
 - [x] Stage 3: Built Vite assets (`npm run build`), passed PHPUnit feature tests (`5` tests, `51` assertions covering all 13 routes, 404, zero `#` anchor nav, validation, honeypot, min-time, email, rate limit), verified live DB row + logged email in `laravel.log`, and captured `1366px` & `375px` screenshots of `/`, `/courses/class-c`, `/enrol`, `/contact`
 
+- **Hero & Class A**: Replaced `Motorbike-hero` everywhere with `Motorbike-clean-hero` (`assets/Motorbike-clean-hero.png`, zero `0791` phone numbers).
+- **Page Heroes**: Shared `<x-page-hero>` component for all sub-pages (340px desktop, 220px mobile, solid `#0B3D20` overlay at 60%, left-aligned title + intro, `hero-<page>` when present or vehicle fallback with per-image `object-position`).
+- **Backgrounds**: Paper (`#F5F2EA`) and dark green (`#0B3D20`) alternating — no pure white page sections.
+- **Floating & Header**: Phone number shown in desktop header; desktop has one 52px WhatsApp button at bottom right hidden when footer is visible; mobile has bottom Call + WhatsApp bar with page padding.
+
 ### Next
-- [ ] Client review of multi-page MVP on localhost (`http://127.0.0.1:8000`)
-- [ ] Confirm open items in Section 7 (`Replace before launch`) and Class B fee
-- [ ] Phase 2 (later): Filament admin panel to manage courses, fleet, hero slides, and view enquiries
+- [ ] Apply Design Fix Pass + `hero-*` image script support + `Motorbike-clean-hero` replacement, verify zero `0791` in built site, inspect `1366px` & `375px` screenshots of every page, and commit
