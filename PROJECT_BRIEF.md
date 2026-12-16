@@ -113,13 +113,13 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 - [x] Rebuilt `site/scripts/optimize-images.mjs` into an explicit allowed-source map; generated only allowed WebP at `960`/`1920`, quality `84`, effort high, never upscale; deleted generated files not on the allowed list (committed `0621c62`)
 - [x] Removed `mitsubishi-canter` and `hino-300` from `config/fleet.php` because their only sources are banned gallery collages; reported missing, no substitution
 - [x] Added `config/page-heroes.php` and rewrote `<x-page-hero>` (960/1920 srcset, `sizes="100vw"`, eager, 220px mobile/340px desktop/420px tall option, solid `#0B3D20` overlay at 28%); used on courses, fees, endorsement, fleet, enrol, contact, faq (committed `d90098a`)
-- [x] Page-hero candidates exist in `assets/` (`hero-courses-1/3/4/5`, `hero-enrol-1/2/3`, `hero-fleet-1/2`) but visual approval is blocked in this environment because images cannot be displayed to the model; courses/enrol/fleet currently use temporary mapped vehicle fallbacks pending approval
+- [x] Page-hero candidates exist in `assets/` (`hero-courses-1/3/4/5`, `hero-enrol-1/2/3`, `hero-fleet-1/2`) but visual approval is still pending; courses/enrol/fleet currently use temporary mapped vehicle fallbacks pending approval
 - [x] Updated home "Where are you starting from?" to wide + stacked panels, with Adding a class showing three photos (`toyota-corolla`, `isuzu-fsr`, `toyota-hiace`) (committed `c1e1334`)
 - [x] Converted `<x-enquiry-form>` to static-compatible Alpine WhatsApp validation/message flow for `/enrol` (full) and `/contact` (short); added optional `school.hidden.form_endpoint`; kept server-side enquiry routes/model/mailable unused by the export (committed `136b9b0`)
 - [x] `npm run build` passed; `php artisan test` passed (`7` tests, `53` assertions) after page-hero and form changes
 
 ## 4. Next Checklist
-- [ ] Visually approve/reject every page-banner candidate and every image used on every page; this is blocked until image viewing is available — do not claim visual checks were done
+- [ ] Visually approve/reject every page-banner candidate and every image used on every page; do not claim visual checks were done until each image/screenshot has actually been viewed
 - [ ] Finish Stage 1 details: fees table small class photos + CTA band, endorsement poster-style three-photo row + highlighted NTSA total, FAQ two-column intro/WhatsApp + accordion, enrol/contact layout polish, and remove remaining pure-white page sections
 - [ ] Polish pass: alt text, focus states, contrast on banners, lazy loading below the fold, unique meta per page
 - [ ] Add static export command/export to `site/dist`, copy `public/build`, allowed WebP, favicons and fonts; ensure canonical/sitemap/OG/JSON-LD use `APP_URL` never localhost; add root `wrangler.jsonc`; commit export folder
