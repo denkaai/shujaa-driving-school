@@ -4,16 +4,11 @@
 ])
 
 @section('content')
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="hero-headline-enter font-display text-5xl font-extrabold sm:text-6xl">
-                Driving &amp; Riding Courses
-            </h1>
-            <p class="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                NTSA-approved practical and theory training in Thika. Pick a class to see full details.
-            </p>
-        </div>
-    </section>
+    <x-page-hero
+        page="courses"
+        title="Driving &amp; Riding Courses"
+        subtitle="NTSA-approved practical and theory training in Thika. Pick a class to see full details."
+    />
 
     <section aria-label="Course list">
         @foreach ($school['courses'] as $index => $course)

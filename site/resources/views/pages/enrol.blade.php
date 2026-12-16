@@ -4,16 +4,11 @@
 ])
 
 @section('content')
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="hero-headline-enter font-display text-5xl font-extrabold sm:text-6xl">
-                Enrol at Shujaa Driving School
-            </h1>
-            <p class="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                Send your details below and we will contact you by phone or WhatsApp.
-            </p>
-        </div>
-    </section>
+    <x-page-hero
+        page="enrol"
+        title="Enrol at Shujaa Driving School"
+        subtitle="Send your details below and we will contact you by phone or WhatsApp."
+    />
 
     <section class="bg-[var(--paper)] py-12 sm:py-16">
         <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

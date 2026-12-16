@@ -4,16 +4,11 @@
 ])
 
 @section('content')
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="hero-headline-enter font-display text-5xl font-extrabold sm:text-6xl">
-                Our Fleet
-            </h1>
-            <p class="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                Saloon cars, minivans, mini lorries, and commercial trucks used for practical training.
-            </p>
-        </div>
-    </section>
+    <x-page-hero
+        page="fleet"
+        title="Our Fleet"
+        subtitle="Saloon cars, minivans, mini lorries, and commercial trucks used for practical training."
+    />
 
     <section class="bg-white py-12 sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">

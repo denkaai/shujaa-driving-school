@@ -5,16 +5,11 @@
 ])
 
 @section('content')
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="hero-headline-enter font-display text-5xl font-extrabold sm:text-6xl">
-                Contact us
-            </h1>
-            <p class="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                Visit our Thika (Muguga) office, call us, or send an enquiry below.
-            </p>
-        </div>
-    </section>
+    <x-page-hero
+        page="contact"
+        title="Contact us"
+        subtitle="Visit our Thika (Muguga) office, call us, or send an enquiry below."
+    />
 
     <section class="bg-[var(--paper)] py-12 sm:py-16">
         <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">

@@ -4,16 +4,11 @@
 ])
 
 @section('content')
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="hero-headline-enter font-display text-5xl font-extrabold sm:text-6xl">
-                Frequently asked questions
-            </h1>
-            <p class="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                Answers based on verified school information.
-            </p>
-        </div>
-    </section>
+    <x-page-hero
+        page="faq"
+        title="Frequently asked questions"
+        subtitle="Answers based on verified school information."
+    />
 
     <section class="bg-white py-12 sm:py-16">
         <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">

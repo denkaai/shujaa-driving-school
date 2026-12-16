@@ -8,16 +8,11 @@
 ])
 
 @section('content')
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
-        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h1 class="hero-headline-enter font-display text-5xl font-extrabold sm:text-6xl">
-                Fees at a glance
-            </h1>
-            <p class="mt-3 max-w-2xl text-base text-white/90 sm:text-lg">
-                Clear course fees and separate NTSA charges for licence endorsements.
-            </p>
-        </div>
-    </section>
+    <x-page-hero
+        page="fees"
+        title="Fees at a glance"
+        subtitle="Clear course fees and separate NTSA charges for licence endorsements."
+    />
 
     <section class="bg-[var(--paper)] py-12 sm:py-16">
         <div class="mx-auto max-w-6xl space-y-12 px-4 sm:px-6 lg:px-8">
