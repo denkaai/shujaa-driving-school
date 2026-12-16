@@ -120,14 +120,16 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 - [x] Updated home "Where are you starting from?" to wide + stacked panels, with Adding a class showing three photos (`toyota-corolla`, `isuzu-fsr`, `toyota-hiace`) (committed `c1e1334`)
 - [x] Converted `<x-enquiry-form>` to static-compatible Alpine WhatsApp validation/message flow for `/enrol` (full) and `/contact` (short); added optional `school.hidden.form_endpoint`; kept server-side enquiry routes/model/mailable unused by the export (committed `136b9b0`)
 - [x] `npm run build` passed; `php artisan test` passed (`7` tests, `53` assertions) after page-hero and form changes
+- [x] Stage 1 leftovers done: `/fees` class-photo thumbnails + NTSA total highlight + CTA band; `/endorsement` poster row (B saloon/`toyota-corolla`, C/`isuzu-fsr`, D/`toyota-hiace`, "KSh 10,000 each · no practical") + highlighted NTSA total; `/faq` two-column (intro/WhatsApp/hours left, accordion right); all section-level `bg-white` replaced (home tiles → `green-900`, enrol steps → `green-600`, courses "How you train" + fleet + faq → `paper`); fleet grid includes Canter + Hino 300 crops
+- [x] Polish pass: alt text on all images (0 missing in DOM audit), `:focus-visible` covers textarea, banner titles white on `#0B3D20`, below-fold images `loading="lazy"`, unique title/description per page
+- [x] `npm run build` + `php artisan test` re-verified after all changes; `0791` absent from `site/`; DOM audit of all 12 routes at 1366px and 375px: 0 failed requests, 0 broken images, 0 missing alts, no horizontal overflow, only `#main-content` anchor; full-page screenshots in `screenshots/` — NOT visually verified (model cannot display images)
 
 ## 4. Next Checklist
+- [ ] WAITING ON USER: review `screenshots/*.png` (18 full-page shots) before static export
 - [ ] Human to confirm the remaining in-page vehicle/training photos (course rows, fleet grid, home panels, theory-board, driving-simulator) — banner approval is done; these are still "not visually verified"
-- [ ] Finish Stage 1 details: fees table small class photos + CTA band, endorsement poster-style three-photo row + highlighted NTSA total, FAQ two-column intro/WhatsApp + accordion, enrol/contact layout polish, and remove remaining pure-white page sections
-- [ ] Polish pass: alt text, focus states, contrast on banners, lazy loading below the fold, unique meta per page
 - [ ] Add static export command/export to `site/dist`, copy `public/build`, allowed WebP, favicons and fonts; ensure canonical/sitemap/OG/JSON-LD use `APP_URL` never localhost; add root `wrangler.jsonc`; commit export folder
 - [ ] Confirm `assets\`, `.env`, `database\database.sqlite` are gitignored/untracked via `git ls-files | Select-String -Pattern "\.env|\.sqlite|^assets"` and report result
-- [ ] Serve `site/dist` statically; check all routes/404, no localhost links, no `#` nav except skip link, no `0791`; screenshot all required pages at `1366px` and `375px`; update this brief; commit; do not push
+- [ ] Serve `site/dist` statically; check all routes/404, no localhost links, no `#` nav except skip link, no `0791`; update this brief; commit; do not push
 
 ## 5. Image Map
 
