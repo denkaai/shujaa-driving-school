@@ -113,13 +113,16 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 - [x] Rebuilt `site/scripts/optimize-images.mjs` into an explicit allowed-source map; generated only allowed WebP at `960`/`1920`, quality `84`, effort high, never upscale; deleted generated files not on the allowed list (committed `0621c62`)
 - [x] Removed `mitsubishi-canter` and `hino-300` from `config/fleet.php` because their only sources are banned gallery collages; reported missing, no substitution
 - [x] Added `config/page-heroes.php` and rewrote `<x-page-hero>` (960/1920 srcset, `sizes="100vw"`, eager, 220px mobile/340px desktop/420px tall option, solid `#0B3D20` overlay at 28%); used on courses, fees, endorsement, fleet, enrol, contact, faq (committed `d90098a`)
-- [x] Page-hero candidates exist in `assets/` (`hero-courses-1/3/4/5`, `hero-enrol-1/2/3`, `hero-fleet-1/2`) but visual approval is still pending; courses/enrol/fleet currently use temporary mapped vehicle fallbacks pending approval
+- [x] Human image review applied: approved banners `hero-courses-3/4/5` + `hero-enrol-1/2/3` mapped to `banners/`; `hero-fleet-1` quadrant crops generated for fleet grid; `hero-fleet-2`, `hero-courses-1`, `hero-courses-2`, `hero-contact-*`, `hero-faq-*`, `hero-fees-*`, `hero-endorsement-*`, `assets/rejected`, Fuso never used. Vehicle/training photos remain "not visually verified" by a human.
+- [x] `<x-page-hero>` rewritten as split layout (green `#0B3D20` panel left / photo right ~400px desktop, photo 4:3 top on mobile, no overlay, object-position center); `config/page-heroes.php` maps all 7 non-home pages to approved banners (contact reuses `hero-enrol-1`)
+- [x] Mazda Demio labelled "Mazda Demio" everywhere (was "Toyota Vitz"): `cars/mazda-demio`, `hero/mazda-demio-hero`, fleet entry, alts, meta description
+- [x] Mitsubishi Canter + Hino 300 added to fleet grid via approved `hero-fleet-1` crops (small cells only); `toyota-dyna`/`isuzu` crops generated but unused
 - [x] Updated home "Where are you starting from?" to wide + stacked panels, with Adding a class showing three photos (`toyota-corolla`, `isuzu-fsr`, `toyota-hiace`) (committed `c1e1334`)
 - [x] Converted `<x-enquiry-form>` to static-compatible Alpine WhatsApp validation/message flow for `/enrol` (full) and `/contact` (short); added optional `school.hidden.form_endpoint`; kept server-side enquiry routes/model/mailable unused by the export (committed `136b9b0`)
 - [x] `npm run build` passed; `php artisan test` passed (`7` tests, `53` assertions) after page-hero and form changes
 
 ## 4. Next Checklist
-- [ ] Visually approve/reject every page-banner candidate and every image used on every page — MUST be done in a vision-capable session (the current model cannot display images; `read` on images returns "not supported"). Do not claim visual checks were done until each image/screenshot has actually been viewed. Candidate/source pixel widths already measured: all page-hero candidates are 1536x1024 except hero-contact-1 (1400x896, banned anyway), hero-contact-2 (1000x666, banned), hero-endorsement-ntsa (192x192, banned), hero-fees-* (1024x1536 portraits, banned), hero-faq-* (2048x1024, banned). All published WebP sources are 1536x1024 except theory-board/driving-simulator.
+- [ ] Human to confirm the remaining in-page vehicle/training photos (course rows, fleet grid, home panels, theory-board, driving-simulator) — banner approval is done; these are still "not visually verified"
 - [ ] Finish Stage 1 details: fees table small class photos + CTA band, endorsement poster-style three-photo row + highlighted NTSA total, FAQ two-column intro/WhatsApp + accordion, enrol/contact layout polish, and remove remaining pure-white page sections
 - [ ] Polish pass: alt text, focus states, contrast on banners, lazy loading below the fold, unique meta per page
 - [ ] Add static export command/export to `site/dist`, copy `public/build`, allowed WebP, favicons and fonts; ensure canonical/sitemap/OG/JSON-LD use `APP_URL` never localhost; add root `wrangler.jsonc`; commit export folder
@@ -141,12 +144,12 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 | `toyota-axio-hero.png` | `hero/toyota-axio-hero` | Toyota Axio hero; visual check pending | Home slide B |
 | `Isuzu FSR Truck.png` | `hero/isuzu-fsr`, `trucks/isuzu-fsr` | Isuzu FSR truck; visual check pending | Home slide C, Class C, fleet, endorsement fallback, fees photo |
 | `Toyota-hiace -hero.png` | `hero/toyota-hiace-hero` | Toyota Hiace hero; visual check pending | Home slide D |
-| `Mazda-demio - hero.png` | `hero/toyota-vitz-hero` | Mazda Demio hero mapped to Toyota Vitz hero; visual check pending | Home fifth slide if clean |
+| `Mazda-demio - hero.png` | `hero/mazda-demio-hero` | Mazda Demio hero (labelled "Mazda Demio" everywhere, never "Toyota Vitz"); visual check pending | Home fifth slide |
 | `Toyota-noah -hero.png` | `hero/toyota-noah-hero` | Toyota Noah hero; visual check pending | Optional extra clean hero only |
 | `toyota-axio.png` | `cars/toyota-axio` | Toyota Axio car; visual check pending | Class B/course row, fleet, fees photo |
 | `Toyota-corolla.png` | `cars/toyota-corolla` | Toyota Corolla car; visual check pending | Fleet, endorsement Class B photo, fees fallback banner |
 | `toyota-feilder.png` | `cars/toyota-fielder` | Toyota Fielder car; note source typo `feilder`; visual check pending | Fleet, contact fallback banner |
-| `Mazda-demio.png` | `cars/toyota-vitz` | Mazda Demio mapped to Toyota Vitz; visual check pending | Fleet, FAQ fallback banner |
+| `Mazda-demio.png` | `cars/mazda-demio` | Mazda Demio (labelled "Mazda Demio" everywhere, never "Toyota Vitz"); visual check pending | Fleet grid, Class B course context |
 | `Toyota-hiace.png` | `minivans/toyota-hiace` | Toyota Hiace minibus; visual check pending | Class D/course row, fleet, endorsement Class D photo |
 | `Toyota-noah.png` | `minivans/toyota-noah` | Toyota Noah minivan; visual check pending | Fleet only under final fleet rules |
 | `Isuzu NPR Box Truck.png` | `mini-lorries/isuzu-nkr` | Isuzu NPR box truck mapped to `isuzu-nkr`; visual check pending | Currently unused unless approved for Class C/fleet context |
@@ -162,10 +165,13 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 | `course-ntsa-theory.webp` | `training/course-ntsa-theory` | NTSA theory image; banned | Never show/publish |
 | `smart-dl.webp` | `training/smart-dl` | Smart DL image; banned | Never show/publish |
 | `shujaa-blog-1.jpg`, `shujaa-blog-2.jpg`, `shujaa-ntsa-blog.png` | blog images | Blog assets; banned/no blog | Never show/publish |
-| `hero-courses-3/4/5`, `hero-enrol-1/2/3`, `hero-fleet-1/2`, `courses-1` | page-hero candidates | Candidate banners; not confirmed present in current `assets` listing; view/approve one by one | `/courses`, `/enrol`, `/fleet`, motorbike candidate |
+| `hero-courses-3.png`, `hero-courses-4.png`, `hero-courses-5.png` | `banners/hero-courses-3/4/5` | Human-approved page banner photos | `/courses`, `/fees`, `/endorsement` banners |
+| `hero-enrol-1.png`, `hero-enrol-2.png`, `hero-enrol-3.png` | `banners/hero-enrol-1/2/3` | Human-approved page banner photos | `/enrol`, `/fleet`, `/faq`, `/contact` (contact reuses `hero-enrol-1`) |
+| `hero-fleet-1.png` | `fleet/isuzu`, `fleet/mitsubishi-canter`, `fleet/toyota-dyna`, `fleet/hino-300` (768x512 quadrant crops) | Human-approved for fleet-grid crops only | Canter + Hino 300 in `/fleet` grid at small size; never a banner; Dyna/Isuzu crops generated but unused |
+| `hero-fleet-2.png`, `hero-courses-1.png` | — | Rejected/unused by human review | Never use |
 | `hero-fees-*`, `hero-faq-*`, `hero-contact-*`, `hero-courses-2`, `hero-endorsement-*` | banned hero copies | Posters/copies/unconfirmed images; banned | Never use as banners; never publish |
 
-**Fleet source note:** final fleet list requires `mitsubishi-canter` and `hino-300`, but current `assets` only has gallery collages that produce those crops. Under the new rules, gallery collages are banned, so `mitsubishi-canter` and `hino-300` must be reported missing unless standalone allowed sources are added later. Do not substitute.
+**Fleet source note:** `mitsubishi-canter` and `hino-300` now use human-approved 768x512 crops from `hero-fleet-1.png` in the `/fleet` grid at small size only. `hero-fleet-2` and any crop must never be used as a banner. If real standalone photos arrive later, replace the crops.
 
 ## 6. Replace Before Launch
 - All vehicle images are AI-generated; replace with real photos of the actual Shujaa fleet, instructors, and Muguga/Gatuanyaga offices over time.

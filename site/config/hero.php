@@ -51,10 +51,10 @@ return [
             'enabled' => true,
         ],
         [
-            'slug' => 'toyota-vitz-hero',
+            'slug' => 'mazda-demio-hero',
             'class_tag' => 'B',
             'caption' => 'Compact car training',
-            'alt' => 'Shujaa Driving School Toyota Vitz compact training car',
+            'alt' => 'Shujaa Driving School Mazda Demio compact training car',
             'object_position_desktop' => '50% 50%',
             'object_position_mobile' => '50% 50%',
             'width' => 1536,

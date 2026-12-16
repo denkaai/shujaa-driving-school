@@ -32,14 +32,31 @@ const SOURCE_MAP = [
         { group: 'trucks', slug: 'isuzu-fsr' },
     ] },
     { source: 'Toyota-hiace -hero.png', outputs: [{ group: 'hero', slug: 'toyota-hiace-hero' }] },
-    { source: 'Mazda-demio - hero.png', outputs: [{ group: 'hero', slug: 'toyota-vitz-hero' }] },
+    { source: 'Mazda-demio - hero.png', outputs: [{ group: 'hero', slug: 'mazda-demio-hero' }] },
 
     { source: 'toyota-axio.png', outputs: [{ group: 'cars', slug: 'toyota-axio' }] },
     { source: 'Toyota-corolla.png', outputs: [{ group: 'cars', slug: 'toyota-corolla' }] },
     { source: 'toyota-feilder.png', outputs: [{ group: 'cars', slug: 'toyota-fielder' }] },
-    { source: 'Mazda-demio.png', outputs: [{ group: 'cars', slug: 'toyota-vitz' }] },
+    { source: 'Mazda-demio.png', outputs: [{ group: 'cars', slug: 'mazda-demio' }] },
     { source: 'Toyota-hiace.png', outputs: [{ group: 'minivans', slug: 'toyota-hiace' }] },
     { source: 'Toyota-noah.png', outputs: [{ group: 'minivans', slug: 'toyota-noah' }] },
+
+    // Human-approved page banner photos (assets/hero-courses-3/4/5, hero-enrol-1/2/3).
+    { source: 'hero-courses-3.png', outputs: [{ group: 'banners', slug: 'hero-courses-3' }] },
+    { source: 'hero-courses-4.png', outputs: [{ group: 'banners', slug: 'hero-courses-4' }] },
+    { source: 'hero-courses-5.png', outputs: [{ group: 'banners', slug: 'hero-courses-5' }] },
+    { source: 'hero-enrol-1.png', outputs: [{ group: 'banners', slug: 'hero-enrol-1' }] },
+    { source: 'hero-enrol-2.png', outputs: [{ group: 'banners', slug: 'hero-enrol-2' }] },
+    { source: 'hero-enrol-3.png', outputs: [{ group: 'banners', slug: 'hero-enrol-3' }] },
+
+    // Fleet collage crops (human-approved for small fleet-grid cells only, never banners).
+    // hero-fleet-1.png is 1536x1024: TL Isuzu, TR Canter, BL Dyna, BR Hino 300.
+    { source: 'hero-fleet-1.png', outputs: [
+        { group: 'fleet', slug: 'isuzu', crop: { left: 0, top: 0, width: 768, height: 512 } },
+        { group: 'fleet', slug: 'mitsubishi-canter', crop: { left: 768, top: 0, width: 768, height: 512 } },
+        { group: 'fleet', slug: 'toyota-dyna', crop: { left: 0, top: 512, width: 768, height: 512 } },
+        { group: 'fleet', slug: 'hino-300', crop: { left: 768, top: 512, width: 768, height: 512 } },
+    ] },
 ];
 
 function ensureDir(dir) {
@@ -73,13 +90,16 @@ function buildIco(pngBuffers) {
     return Buffer.concat([header, ...dirEntries, ...pngBuffers.map((p) => p.buffer)]);
 }
 
-async function writeWebpWidths(input, outDir, slug, widths = WIDTHS) {
+async function writeWebpWidths(input, outDir, slug, widths = WIDTHS, crop = null) {
     ensureDir(outDir);
     const outputs = [];
     for (const width of widths) {
         const outPath = path.join(outDir, `${slug}-${width}.webp`);
-        const info = await input
-            .clone()
+        let pipeline = input.clone();
+        if (crop) {
+            pipeline = pipeline.extract(crop);
+        }
+        const info = await pipeline
             .resize({ width, withoutEnlargement: true })
             .webp({ quality: QUALITY, effort: EFFORT })
             .toFile(outPath);
@@ -157,7 +177,7 @@ async function main() {
                 continue;
             }
 
-            await writeWebpWidths(img, outDir, output.slug);
+            await writeWebpWidths(img, outDir, output.slug, WIDTHS, output.crop ?? null);
             allowedFiles.add(`images/${output.group}/${output.slug}-960.webp`);
             allowedFiles.add(`images/${output.group}/${output.slug}-1920.webp`);
         }

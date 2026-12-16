@@ -1,6 +1,6 @@
 @extends('layouts.app', [
     'title' => 'Our Fleet — ' . $school['name'],
-    'description' => 'Training vehicles at Shujaa Driving School, Thika: Isuzu FSR, Toyota Axio, Corolla, Fielder, Vitz, Hiace, and Noah.',
+    'description' => 'Training vehicles at Shujaa Driving School, Thika: Isuzu FSR, Toyota Axio, Corolla, Fielder, Mazda Demio, Hiace, Noah, Mitsubishi Canter, and Hino 300.',
 ])
 
 @section('content')

@@ -1,50 +1,37 @@
 <?php
 
-// Explicit page banner map. Candidates still pending visual approval are not used yet;
-// courses/enrol/fleet temporarily use already-mapped vehicle images until hero-* candidates are approved.
+// Explicit page banner map for <x-page-hero> (split layout: green panel + photo).
+// Photos are the human-approved set from assets/hero-courses-3/4/5 and hero-enrol-1/2/3.
+// contact reuses hero-enrol-1 because only six banner photos were approved for seven pages.
 return [
     'pages' => [
         'courses' => [
-            'image_slug' => 'hero/toyota-axio-hero',
-            'object_position' => '62% 50%',
-            'alt' => 'Shujaa Driving School training car',
-            'height' => 'default',
+            'image_slug' => 'banners/hero-courses-3',
+            'alt' => 'Shujaa Driving School courses banner photo',
         ],
         'enrol' => [
-            'image_slug' => 'cars/toyota-axio',
-            'object_position' => '66% 50%',
-            'alt' => 'Shujaa Driving School Toyota Axio training car',
-            'height' => 'default',
-        ],
-        'fleet' => [
-            'image_slug' => 'trucks/isuzu-fsr',
-            'object_position' => '58% 50%',
-            'alt' => 'Shujaa Driving School Isuzu FSR training truck',
-            'height' => 'tall',
+            'image_slug' => 'banners/hero-enrol-1',
+            'alt' => 'Shujaa Driving School enrolment banner photo',
         ],
         'fees' => [
-            'image_slug' => 'cars/toyota-corolla',
-            'object_position' => '64% 50%',
-            'alt' => 'Shujaa Driving School Toyota Corolla training car',
-            'height' => 'default',
+            'image_slug' => 'banners/hero-courses-4',
+            'alt' => 'Shujaa Driving School fees banner photo',
         ],
         'endorsement' => [
-            'image_slug' => 'trucks/isuzu-fsr',
-            'object_position' => '58% 50%',
-            'alt' => 'Shujaa Driving School Isuzu FSR commercial training truck',
-            'height' => 'default',
+            'image_slug' => 'banners/hero-courses-5',
+            'alt' => 'Shujaa Driving School endorsement banner photo',
+        ],
+        'fleet' => [
+            'image_slug' => 'banners/hero-enrol-2',
+            'alt' => 'Shujaa Driving School fleet banner photo',
         ],
         'faq' => [
-            'image_slug' => 'cars/toyota-vitz',
-            'object_position' => '68% 50%',
-            'alt' => 'Shujaa Driving School Toyota Vitz compact training car',
-            'height' => 'default',
+            'image_slug' => 'banners/hero-enrol-3',
+            'alt' => 'Shujaa Driving School FAQ banner photo',
         ],
         'contact' => [
-            'image_slug' => 'cars/toyota-fielder',
-            'object_position' => '62% 50%',
-            'alt' => 'Shujaa Driving School Toyota Fielder training car',
-            'height' => 'default',
+            'image_slug' => 'banners/hero-enrol-1',
+            'alt' => 'Shujaa Driving School contact banner photo',
         ],
     ],
 ];

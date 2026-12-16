@@ -2,7 +2,7 @@
 
 // Structured to map cleanly to a future `vehicles` database table.
 // Only vehicles with an allowed standalone source image in assets/ are listed.
-// mitsubishi-canter and hino-300 are omitted because their only sources are banned gallery collages.
+// Mitsubishi Canter and Hino 300 use human-approved crops from hero-fleet-1.png (small grid cells only).
 return [
     'grid' => [
         [
@@ -42,10 +42,10 @@ return [
             'large' => false,
         ],
         [
-            'slug' => 'toyota-vitz',
-            'name' => 'Toyota Vitz',
+            'slug' => 'mazda-demio',
+            'name' => 'Mazda Demio',
             'class' => 'Class B',
-            'image_slug' => 'cars/toyota-vitz',
+            'image_slug' => 'cars/mazda-demio',
             'width' => 1536,
             'height' => 1024,
             'large' => false,
@@ -66,6 +66,25 @@ return [
             'image_slug' => 'minivans/toyota-noah',
             'width' => 1536,
             'height' => 1024,
+            'large' => false,
+        ],
+        // Crops from hero-fleet-1.png — approved for small grid cells only, never banners.
+        [
+            'slug' => 'mitsubishi-canter',
+            'name' => 'Mitsubishi Canter',
+            'class' => 'Class C',
+            'image_slug' => 'fleet/mitsubishi-canter',
+            'width' => 768,
+            'height' => 512,
+            'large' => false,
+        ],
+        [
+            'slug' => 'hino-300',
+            'name' => 'Hino 300',
+            'class' => 'Class C',
+            'image_slug' => 'fleet/hino-300',
+            'width' => 768,
+            'height' => 512,
             'large' => false,
         ],
     ],
