@@ -41,6 +41,7 @@ return [
         'mpesa_paybill' => null,
         'class_videos' => [],
         'google_review_link' => null,
+        'form_endpoint' => null,
     ],
 
     'starting_from' => [

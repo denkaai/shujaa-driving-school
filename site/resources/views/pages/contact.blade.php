@@ -14,7 +14,7 @@
     <section class="bg-[var(--paper)] py-12 sm:py-16">
         <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-7">
-                <x-enquiry-form />
+                <x-enquiry-form variant="short" />
             </div>
 
             <div class="space-y-6 lg:col-span-5">
