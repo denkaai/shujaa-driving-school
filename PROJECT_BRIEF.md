@@ -119,7 +119,7 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 - [x] `npm run build` passed; `php artisan test` passed (`7` tests, `53` assertions) after page-hero and form changes
 
 ## 4. Next Checklist
-- [ ] Visually approve/reject every page-banner candidate and every image used on every page; do not claim visual checks were done until each image/screenshot has actually been viewed
+- [ ] Visually approve/reject every page-banner candidate and every image used on every page — MUST be done in a vision-capable session (the current model cannot display images; `read` on images returns "not supported"). Do not claim visual checks were done until each image/screenshot has actually been viewed. Candidate/source pixel widths already measured: all page-hero candidates are 1536x1024 except hero-contact-1 (1400x896, banned anyway), hero-contact-2 (1000x666, banned), hero-endorsement-ntsa (192x192, banned), hero-fees-* (1024x1536 portraits, banned), hero-faq-* (2048x1024, banned). All published WebP sources are 1536x1024 except theory-board/driving-simulator.
 - [ ] Finish Stage 1 details: fees table small class photos + CTA band, endorsement poster-style three-photo row + highlighted NTSA total, FAQ two-column intro/WhatsApp + accordion, enrol/contact layout polish, and remove remaining pure-white page sections
 - [ ] Polish pass: alt text, focus states, contrast on banners, lazy loading below the fold, unique meta per page
 - [ ] Add static export command/export to `site/dist`, copy `public/build`, allowed WebP, favicons and fonts; ensure canonical/sitemap/OG/JSON-LD use `APP_URL` never localhost; add root `wrangler.jsonc`; commit export folder
