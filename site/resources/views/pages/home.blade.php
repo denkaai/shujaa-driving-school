@@ -1,8 +1,7 @@
 @php
     $firstHeroSlide = $heroSlides[0] ?? null;
-    $startingFrom = $school['starting_from'];
-    $wideStart = $startingFrom[0];
-    $stackedStarts = array_slice($startingFrom, 1);
+    $wideStart = $school['starting_from']['wide'];
+    $stackedStarts = $school['starting_from']['stacked'];
     $defaultWaUrl = 'https://wa.me/' . $school['whatsapp_number'] . '?text=' . rawurlencode($school['whatsapp_default_message']);
 @endphp
 
@@ -69,17 +68,35 @@
                             class="photo-zoom group grid grid-cols-1 overflow-hidden rounded border-2 border-[var(--ink)] bg-[var(--green-900)] text-white sm:grid-cols-5"
                         >
                             <div class="aspect-[3/2] overflow-hidden sm:col-span-2 sm:aspect-auto">
-                                <img
-                                    src="{{ asset('images/' . $panel['image_slug'] . '-960.webp') }}"
-                                    srcset="{{ asset('images/' . $panel['image_slug'] . '-960.webp') }} 960w, {{ asset('images/' . $panel['image_slug'] . '-1920.webp') }} 1920w"
-                                    sizes="(max-width: 1023px) 100vw, 20vw"
-                                    width="{{ $panel['width'] }}"
-                                    height="{{ $panel['height'] }}"
-                                    loading="lazy"
-                                    decoding="async"
-                                    alt="{{ $panel['title'] }} — {{ $panel['subtitle'] }}"
-                                    class="h-full w-full object-cover"
-                                >
+                                @if (!empty($panel['images']))
+                                    <div class="grid h-full grid-cols-3 gap-1">
+                                        @foreach ($panel['images'] as $panelImage)
+                                            <img
+                                                src="{{ asset('images/' . $panelImage . '-960.webp') }}"
+                                                srcset="{{ asset('images/' . $panelImage . '-960.webp') }} 960w, {{ asset('images/' . $panelImage . '-1920.webp') }} 1920w"
+                                                sizes="(max-width: 1023px) 33vw, 18vw"
+                                                width="{{ $panel['width'] }}"
+                                                height="{{ $panel['height'] }}"
+                                                loading="lazy"
+                                                decoding="async"
+                                                alt="{{ $panel['title'] }} — {{ $panel['subtitle'] }}"
+                                                class="h-full w-full object-cover"
+                                            >
+                                        @endforeach
+                                    </div>
+                                @else
+                                    <img
+                                        src="{{ asset('images/' . $panel['image_slug'] . '-960.webp') }}"
+                                        srcset="{{ asset('images/' . $panel['image_slug'] . '-960.webp') }} 960w, {{ asset('images/' . $panel['image_slug'] . '-1920.webp') }} 1920w"
+                                        sizes="(max-width: 1023px) 100vw, 20vw"
+                                        width="{{ $panel['width'] }}"
+                                        height="{{ $panel['height'] }}"
+                                        loading="lazy"
+                                        decoding="async"
+                                        alt="{{ $panel['title'] }} — {{ $panel['subtitle'] }}"
+                                        class="h-full w-full object-cover"
+                                    >
+                                @endif
                             </div>
                             <div class="flex flex-col justify-center p-5 sm:col-span-3">
                                 <h3 class="font-display text-2xl font-extrabold text-white">
