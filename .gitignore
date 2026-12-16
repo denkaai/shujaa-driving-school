@@ -1,5 +1,5 @@
-# Project assets (kept out of git)
-assets/
+# Project assets (kept out of git) — anchored to repo root so site/dist/build/assets stays tracked
+/assets/
 
 # Dependencies & environment
 /site/vendor/

@@ -133,8 +133,55 @@ class ExportSite extends Command
         }
 
         $this->info("Export complete: {$dist}");
+        $this->warnIfFilesUntracked($dist);
 
         return self::SUCCESS;
+    }
+
+    /**
+     * Compare files on disk under site/dist with `git ls-files` and warn about
+     * anything git does not track (e.g. silently ignored by a .gitignore rule).
+     */
+    private function warnIfFilesUntracked(string $dist): void
+    {
+        $repoRoot = dirname(base_path());
+
+        $diskFiles = [];
+        $iterator = new \RecursiveIteratorIterator(
+            new \RecursiveDirectoryIterator($dist, \FilesystemIterator::SKIP_DOTS)
+        );
+        foreach ($iterator as $item) {
+            if ($item->isFile()) {
+                $diskFiles[] = 'site/dist/'.str_replace('\\', '/', substr($item->getPathname(), strlen($dist) + 1));
+            }
+        }
+        sort($diskFiles);
+
+        $process = Process::fromShellCommandline('git ls-files site/dist', $repoRoot);
+        $process->setTimeout(60)->run();
+        if (! $process->isSuccessful()) {
+            $this->warn('Could not run git ls-files; skipping untracked-file check.');
+
+            return;
+        }
+
+        $tracked = array_values(array_filter(array_map('trim', explode("\n", $process->getOutput()))));
+        $untracked = array_values(array_diff($diskFiles, $tracked));
+
+        if ($untracked === []) {
+            $this->info('All exported files are tracked by git.');
+
+            return;
+        }
+
+        $this->warn(count($untracked).' exported file(s) are NOT tracked by git (ignored or not yet added):');
+        foreach (array_slice($untracked, 0, 20) as $file) {
+            $this->line("  - {$file}");
+        }
+        if (count($untracked) > 20) {
+            $this->line('  ... and '.(count($untracked) - 20).' more');
+        }
+        $this->line('Run: git add site/dist');
     }
 
     /**
