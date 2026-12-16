@@ -22,7 +22,7 @@
 
     {{-- "How you train" row: alt text only, no text claiming Shujaa owns them --}}
     @if (file_exists(public_path('images/training/theory-board-960.webp')) || file_exists(public_path('images/training/driving-simulator-960.webp')))
-        <section class="border-t border-[var(--line)] bg-white py-12 sm:py-16">
+        <section class="border-t border-[var(--line)] bg-[var(--paper)] py-12 sm:py-16">
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <h2 class="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
                     How you train

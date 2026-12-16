@@ -1,6 +1,11 @@
 @php
     $endorsement = $school['endorsement'];
     $endorsementWaUrl = 'https://wa.me/' . $school['whatsapp_number'] . '?text=' . rawurlencode($endorsement['whatsapp_message']);
+    $endorsementClasses = [
+        ['label' => 'Class B — Saloon car', 'image_slug' => 'cars/toyota-corolla', 'alt' => 'Shujaa Driving School saloon car used for Class B endorsement'],
+        ['label' => 'Class C — Commercial vehicle', 'image_slug' => 'trucks/isuzu-fsr', 'alt' => 'Shujaa Driving School Isuzu FSR commercial vehicle used for Class C endorsement'],
+        ['label' => 'Class D — Public service vehicle', 'image_slug' => 'minivans/toyota-hiace', 'alt' => 'Shujaa Driving School Toyota Hiace PSV used for Class D endorsement'],
+    ];
 @endphp
 
 @extends('layouts.app', [
@@ -16,7 +21,37 @@
     />
 
     <section class="bg-[var(--paper)] py-12 sm:py-16">
-        <div class="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        {{-- Poster-style row: one photo per endorsable class --}}
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 gap-5 sm:grid-cols-3">
+                @foreach ($endorsementClasses as $ec)
+                    @php $ecImg960 = asset('images/' . $ec['image_slug'] . '-960.webp'); @endphp
+                    <figure class="overflow-hidden rounded border-2 border-[var(--ink)] bg-white p-2 pb-4">
+                        <img
+                            src="{{ $ecImg960 }}"
+                            srcset="{{ $ecImg960 }} 960w, {{ asset('images/' . $ec['image_slug'] . '-1920.webp') }} 1920w"
+                            sizes="(max-width: 639px) 100vw, 33vw"
+                            width="1536"
+                            height="1024"
+                            loading="lazy"
+                            decoding="async"
+                            alt="{{ $ec['alt'] }}"
+                            class="aspect-[3/2] w-full rounded-sm object-cover"
+                        >
+                        <figcaption class="mt-3 text-center">
+                            <span class="font-display block text-2xl font-extrabold text-[var(--ink)]">
+                                {{ $ec['label'] }}
+                            </span>
+                            <span class="mt-0.5 block text-sm font-bold text-[var(--green-900)]">
+                                {{ $endorsement['price_label'] }} · no practical
+                            </span>
+                        </figcaption>
+                    </figure>
+                @endforeach
+            </div>
+        </div>
+
+        <div class="mx-auto mt-12 grid max-w-6xl grid-cols-1 gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="space-y-6 lg:col-span-5">
                 <div class="inline-block rounded border-2 border-[var(--ink)] bg-white px-5 py-3">
                     <p class="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
@@ -81,9 +116,9 @@
                             @endforeach
                         </tbody>
                         <tfoot>
-                            <tr class="border-t-2 border-[var(--ink)] font-bold">
-                                <th scope="row" class="py-3 pr-4 text-[var(--ink)]">Total NTSA Charges</th>
-                                <td class="py-3 text-right font-display text-2xl font-extrabold tabular-nums text-[var(--green-900)]">
+                            <tr class="border-t-2 border-[var(--ink)] bg-[var(--green-900)] font-bold text-white">
+                                <th scope="row" class="py-3 pr-4 text-white">Total NTSA Charges</th>
+                                <td class="py-3 text-right font-display text-2xl font-extrabold tabular-nums text-white">
                                     {{ $endorsement['ntsa_total']['formatted'] }}
                                 </td>
                             </tr>

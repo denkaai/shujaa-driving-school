@@ -117,9 +117,9 @@
     </section>
 
     {{-- 3. Four class tiles --}}
-    <section aria-label="Pick a licence class" class="border-t border-[var(--line)] bg-white py-12 sm:py-16">
+    <section aria-label="Pick a licence class" class="border-t border-[var(--line)] bg-[var(--green-900)] py-12 text-white sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-            <h2 class="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
+            <h2 class="font-display text-3xl font-extrabold text-white sm:text-4xl">
                 Pick your licence class
             </h2>
 
@@ -175,7 +175,7 @@
     </section>
 
     {{-- 4. Four enrolment steps + Why Shujaa paragraph --}}
-    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
+    <section class="bg-[var(--green-600)] py-12 text-white sm:py-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
             <h2 class="font-display text-4xl font-extrabold sm:text-5xl">
                 How to enrol

@@ -1,5 +1,6 @@
 @php
     $endorsement = $school['endorsement'];
+    $waUrl = 'https://wa.me/' . $school['whatsapp_number'] . '?text=' . rawurlencode($school['whatsapp_default_message']);
 @endphp
 
 @extends('layouts.app', [
@@ -30,9 +31,24 @@
                         @foreach ($school['courses'] as $course)
                             <tr>
                                 <td class="px-4 py-3.5 font-display text-xl font-extrabold">
-                                    <a href="{{ route('courses.show', $course['slug']) }}" class="text-[var(--ink)] underline-offset-2 hover:underline">
-                                        {{ $course['name'] }}
-                                    </a>
+                                    <span class="flex items-center gap-3">
+                                        @if (file_exists(public_path('images/' . $course['image_slug'] . '-960.webp')))
+                                            <img
+                                                src="{{ asset('images/' . $course['image_slug'] . '-960.webp') }}"
+                                                srcset="{{ asset('images/' . $course['image_slug'] . '-960.webp') }} 960w, {{ asset('images/' . $course['image_slug'] . '-1920.webp') }} 1920w"
+                                                sizes="64px"
+                                                width="96"
+                                                height="64"
+                                                loading="lazy"
+                                                decoding="async"
+                                                alt=""
+                                                class="h-12 w-16 shrink-0 rounded border border-[var(--line)] object-cover"
+                                            >
+                                        @endif
+                                        <a href="{{ route('courses.show', $course['slug']) }}" class="text-[var(--ink)] underline-offset-2 hover:underline">
+                                            {{ $course['name'] }}
+                                        </a>
+                                    </span>
                                 </td>
                                 <td class="px-4 py-3.5 text-[var(--ink)]">{{ $course['vehicle_type'] }}</td>
                                 <td class="px-4 py-3.5 font-display text-xl font-extrabold text-[var(--green-900)]">
@@ -85,14 +101,44 @@
                         @endforeach
                     </tbody>
                     <tfoot>
-                        <tr class="border-t-2 border-[var(--ink)] font-bold">
-                            <th scope="row" class="py-3 pr-4 text-[var(--ink)]">Total NTSA Charges</th>
-                            <td class="py-3 text-right font-display text-2xl font-extrabold tabular-nums text-[var(--green-900)]">
+                        <tr class="border-t-2 border-[var(--ink)] bg-[var(--green-900)] font-bold text-white">
+                            <th scope="row" class="py-3 pr-4 text-white">Total NTSA Charges</th>
+                            <td class="py-3 text-right font-display text-2xl font-extrabold tabular-nums text-white">
                                 {{ $endorsement['ntsa_total']['formatted'] }}
                             </td>
                         </tr>
                     </tfoot>
                 </table>
+            </div>
+        </div>
+    </section>
+
+    {{-- CTA band --}}
+    <section class="bg-[var(--green-900)] py-12 text-white sm:py-16">
+        <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 sm:px-6 md:flex-row md:items-center lg:px-8">
+            <div>
+                <h2 class="font-display text-4xl font-extrabold sm:text-5xl">
+                    Ready to enrol?
+                </h2>
+                <p class="mt-2 max-w-xl text-base text-white/90">
+                    Pick your class, message us on WhatsApp or send an enquiry online — we will contact you.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+                <a
+                    href="{{ route('enrol') }}"
+                    class="inline-flex items-center rounded bg-[var(--red-600)] px-6 py-3.5 text-base font-bold text-white transition hover:bg-[#b51116]"
+                >
+                    Enrol online
+                </a>
+                <a
+                    href="{{ $waUrl }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center rounded border-2 border-white px-6 py-3 text-base font-bold text-white transition hover:bg-white hover:text-[var(--ink)]"
+                >
+                    WhatsApp us
+                </a>
             </div>
         </div>
     </section>
