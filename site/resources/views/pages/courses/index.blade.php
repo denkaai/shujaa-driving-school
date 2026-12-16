@@ -26,7 +26,7 @@
     </section>
 
     {{-- "How you train" row: alt text only, no text claiming Shujaa owns them --}}
-    @if (file_exists(public_path('images/training/theory-board-800.webp')) || file_exists(public_path('images/training/driving-simulator-800.webp')))
+    @if (file_exists(public_path('images/training/theory-board-960.webp')) || file_exists(public_path('images/training/driving-simulator-960.webp')))
         <section class="border-t border-[var(--line)] bg-white py-12 sm:py-16">
             <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
                 <h2 class="font-display text-3xl font-extrabold text-[var(--ink)] sm:text-4xl">
@@ -34,11 +34,11 @@
                 </h2>
 
                 <div class="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
-                    @if (file_exists(public_path('images/training/theory-board-800.webp')))
+                    @if (file_exists(public_path('images/training/theory-board-960.webp')))
                         <div class="photo-zoom overflow-hidden rounded border-2 border-[var(--ink)] bg-[var(--paper)]">
                             <img
-                                src="{{ asset('images/training/theory-board-800.webp') }}"
-                                srcset="{{ asset('images/training/theory-board-800.webp') }} 800w, {{ asset('images/training/theory-board-1600.webp') }} 1600w"
+                                src="{{ asset('images/training/theory-board-960.webp') }}"
+                                srcset="{{ asset('images/training/theory-board-960.webp') }} 960w, {{ asset('images/training/theory-board-1920.webp') }} 1920w"
                                 sizes="(max-width: 767px) 100vw, 50vw"
                                 width="1600"
                                 height="1000"
@@ -50,11 +50,11 @@
                         </div>
                     @endif
 
-                    @if (file_exists(public_path('images/training/driving-simulator-800.webp')))
+                    @if (file_exists(public_path('images/training/driving-simulator-960.webp')))
                         <div class="photo-zoom overflow-hidden rounded border-2 border-[var(--ink)] bg-[var(--paper)]">
                             <img
-                                src="{{ asset('images/training/driving-simulator-800.webp') }}"
-                                srcset="{{ asset('images/training/driving-simulator-800.webp') }} 800w, {{ asset('images/training/driving-simulator-1600.webp') }} 1600w"
+                                src="{{ asset('images/training/driving-simulator-960.webp') }}"
+                                srcset="{{ asset('images/training/driving-simulator-960.webp') }} 960w, {{ asset('images/training/driving-simulator-1920.webp') }} 1920w"
                                 sizes="(max-width: 767px) 100vw, 50vw"
                                 width="1600"
                                 height="980"

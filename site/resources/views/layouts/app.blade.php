@@ -9,7 +9,7 @@
     $pageDescription = $description ?? ('NTSA-approved driving school in Thika (Muguga). Practical and theory training for Class A, B, C, D and licence endorsements. Call or WhatsApp ' . $school['phone_display'] . '.');
     $ogImage = !empty($firstHeroSlide)
         ? $appUrl . '/images/hero/' . $firstHeroSlide['slug'] . '-1920.webp'
-        : $appUrl . '/images/brand/logo-1600.webp';
+        : $appUrl . '/images/brand/logo-1920.webp';
 
     $navItems = [
         ['label' => 'Courses', 'route' => 'courses.index', 'match' => 'courses.*'],
@@ -223,9 +223,9 @@
                             {{ $school['taglines'][1] }}
                         </p>
                         <div class="mt-2 flex items-center gap-2.5">
-                            @if (!empty($school['show_ntsa_logo']) && file_exists(public_path('images/brand/ntsa-certified-800.webp')))
+                            @if (!empty($school['show_ntsa_logo']) && file_exists(public_path('images/brand/ntsa-certified-960.webp')))
                                 <img
-                                    src="{{ asset('images/brand/ntsa-certified-800.webp') }}"
+                                    src="{{ asset('images/brand/ntsa-certified-960.webp') }}"
                                     alt="NTSA Approved certification seal"
                                     width="192"
                                     height="192"

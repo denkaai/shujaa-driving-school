@@ -38,8 +38,8 @@
                 >
                     <div class="aspect-[16/10] overflow-hidden">
                         <img
-                            src="{{ asset('images/' . $wideStart['image_slug'] . '-800.webp') }}"
-                            srcset="{{ asset('images/' . $wideStart['image_slug'] . '-800.webp') }} 800w, {{ asset('images/' . $wideStart['image_slug'] . '-1600.webp') }} 1600w"
+                            src="{{ asset('images/' . $wideStart['image_slug'] . '-960.webp') }}"
+                            srcset="{{ asset('images/' . $wideStart['image_slug'] . '-960.webp') }} 960w, {{ asset('images/' . $wideStart['image_slug'] . '-1920.webp') }} 1920w"
                             sizes="(max-width: 1023px) 100vw, 58vw"
                             width="{{ $wideStart['width'] }}"
                             height="{{ $wideStart['height'] }}"
@@ -70,8 +70,8 @@
                         >
                             <div class="aspect-[3/2] overflow-hidden sm:col-span-2 sm:aspect-auto">
                                 <img
-                                    src="{{ asset('images/' . $panel['image_slug'] . '-800.webp') }}"
-                                    srcset="{{ asset('images/' . $panel['image_slug'] . '-800.webp') }} 800w, {{ asset('images/' . $panel['image_slug'] . '-1600.webp') }} 1600w"
+                                    src="{{ asset('images/' . $panel['image_slug'] . '-960.webp') }}"
+                                    srcset="{{ asset('images/' . $panel['image_slug'] . '-960.webp') }} 960w, {{ asset('images/' . $panel['image_slug'] . '-1920.webp') }} 1920w"
                                     sizes="(max-width: 1023px) 100vw, 20vw"
                                     width="{{ $panel['width'] }}"
                                     height="{{ $panel['height'] }}"
@@ -109,9 +109,9 @@
             <div class="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
                 @foreach ($school['courses'] as $course)
                     @php
-                        $hasTileImg = file_exists(public_path('images/' . $course['image_slug'] . '-800.webp'));
-                        $tileImg800 = asset('images/' . $course['image_slug'] . '-800.webp');
-                        $tileImg1600 = asset('images/' . $course['image_slug'] . '-1600.webp');
+                        $hasTileImg = file_exists(public_path('images/' . $course['image_slug'] . '-960.webp'));
+                        $tileImg800 = asset('images/' . $course['image_slug'] . '-960.webp');
+                        $tileImg1600 = asset('images/' . $course['image_slug'] . '-1920.webp');
                     @endphp
                     <a
                         href="{{ route('courses.show', $course['slug']) }}"
@@ -121,7 +121,7 @@
                             @if ($hasTileImg)
                                 <img
                                     src="{{ $tileImg800 }}"
-                                    srcset="{{ $tileImg800 }} 800w, {{ $tileImg1600 }} 1600w"
+                                    srcset="{{ $tileImg800 }} 960w, {{ $tileImg1600 }} 1920w"
                                     sizes="(max-width: 1023px) 50vw, 25vw"
                                     width="{{ $course['width'] }}"
                                     height="{{ $course['height'] }}"

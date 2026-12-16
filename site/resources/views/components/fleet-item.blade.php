@@ -3,16 +3,16 @@
 ])
 
 @php
-    $img800 = asset('images/' . $vehicle['image_slug'] . '-800.webp');
-    $img1600 = asset('images/' . $vehicle['image_slug'] . '-1600.webp');
+    $img960 = asset('images/' . $vehicle['image_slug'] . '-960.webp');
+    $img1920 = asset('images/' . $vehicle['image_slug'] . '-1920.webp');
     $isLarge = !empty($vehicle['large']);
 @endphp
 
 <figure class="{{ $isLarge ? 'col-span-2 lg:col-span-2 lg:row-span-2' : 'col-span-1' }} flex flex-col">
     <div class="photo-zoom flex-1 overflow-hidden rounded border border-[var(--line)] bg-white">
         <img
-            src="{{ $img800 }}"
-            srcset="{{ $img800 }} 800w, {{ $img1600 }} 1600w"
+            src="{{ $img960 }}"
+            srcset="{{ $img960 }} 960w, {{ $img1920 }} 1920w"
             sizes="{{ $isLarge ? '(max-width: 1023px) 100vw, 50vw' : '(max-width: 1023px) 50vw, 25vw' }}"
             width="{{ $vehicle['width'] }}"
             height="{{ $vehicle['height'] }}"

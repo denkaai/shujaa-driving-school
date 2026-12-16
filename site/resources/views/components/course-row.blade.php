@@ -8,9 +8,9 @@
     $isDark = $index % 2 === 1;
     $photoRight = $index % 2 === 0;
     $waUrl = 'https://wa.me/' . $whatsappNumber . '?text=' . rawurlencode($course['whatsapp_message']);
-    $hasImage = file_exists(public_path('images/' . $course['image_slug'] . '-1600.webp'));
-    $img800 = asset('images/' . $course['image_slug'] . '-800.webp');
-    $img1600 = asset('images/' . $course['image_slug'] . '-1600.webp');
+    $hasImage = file_exists(public_path('images/' . $course['image_slug'] . '-1920.webp'));
+    $img960 = asset('images/' . $course['image_slug'] . '-960.webp');
+    $img1920 = asset('images/' . $course['image_slug'] . '-1920.webp');
 @endphp
 
 <article
@@ -22,8 +22,8 @@
             @if ($hasImage)
                 <div class="photo-zoom overflow-hidden rounded border-2 {{ $isDark ? 'border-white/25' : 'border-[var(--ink)]' }} bg-white">
                     <img
-                        src="{{ $img800 }}"
-                        srcset="{{ $img800 }} 800w, {{ $img1600 }} 1600w"
+                        src="{{ $img960 }}"
+                        srcset="{{ $img960 }} 960w, {{ $img1920 }} 1920w"
                         sizes="(max-width: 1023px) 100vw, 50vw"
                         width="{{ $course['width'] }}"
                         height="{{ $course['height'] }}"

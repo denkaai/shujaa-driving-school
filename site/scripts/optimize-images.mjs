@@ -11,28 +11,46 @@ const ASSETS_DIR = path.resolve(SITE_DIR, '..', 'assets');
 const PUBLIC_IMAGES_DIR = path.join(SITE_DIR, 'public', 'images');
 const PUBLIC_DIR = path.join(SITE_DIR, 'public');
 
-const IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+const WIDTHS = [960, 1920];
+const QUALITY = 84;
+const EFFORT = 6;
 
-function normalizeName(filename) {
-    return filename
-        .toLowerCase()
-        .replace(/\.(png|jpe?g|webp)$/i, '')
-        .replace(/[\s_-]+/g, '-')
-        .replace(/^-|-$/g, '');
-}
+// Exact source filename in assets/ -> clean public/images output slug(s).
+// Anything not listed here must never reach site/public/images.
+const SOURCE_MAP = [
+    { source: 'shujaa-logo.png', outputs: [{ group: 'brand', slug: 'logo', kind: 'logo' }] },
+    { source: 'shujaa-favicon.png', outputs: [{ group: 'brand', slug: 'favicon', kind: 'favicon' }] },
+    { source: 'ntsa-certified.jpg', outputs: [{ group: 'brand', slug: 'ntsa-certified' }], optional: true },
+
+    { source: 'theory-board.jpg', outputs: [{ group: 'training', slug: 'theory-board' }] },
+    { source: 'driving-simulator.jpg', outputs: [{ group: 'training', slug: 'driving-simulator' }] },
+
+    { source: 'Motorbike-clean-hero.png', outputs: [{ group: 'hero', slug: 'motorbike-clean-hero' }] },
+    { source: 'toyota-axio-hero.png', outputs: [{ group: 'hero', slug: 'toyota-axio-hero' }] },
+    { source: 'Isuzu FSR Truck.png', outputs: [
+        { group: 'hero', slug: 'isuzu-fsr' },
+        { group: 'trucks', slug: 'isuzu-fsr' },
+    ] },
+    { source: 'Toyota-hiace -hero.png', outputs: [{ group: 'hero', slug: 'toyota-hiace-hero' }] },
+    { source: 'Mazda-demio - hero.png', outputs: [{ group: 'hero', slug: 'toyota-vitz-hero' }] },
+
+    { source: 'toyota-axio.png', outputs: [{ group: 'cars', slug: 'toyota-axio' }] },
+    { source: 'Toyota-corolla.png', outputs: [{ group: 'cars', slug: 'toyota-corolla' }] },
+    { source: 'toyota-feilder.png', outputs: [{ group: 'cars', slug: 'toyota-fielder' }] },
+    { source: 'Mazda-demio.png', outputs: [{ group: 'cars', slug: 'toyota-vitz' }] },
+    { source: 'Toyota-hiace.png', outputs: [{ group: 'minivans', slug: 'toyota-hiace' }] },
+    { source: 'Toyota-noah.png', outputs: [{ group: 'minivans', slug: 'toyota-noah' }] },
+];
 
 function ensureDir(dir) {
     fs.mkdirSync(dir, { recursive: true });
 }
 
-/**
- * Build a valid multi-resolution .ico buffer from PNG buffers.
- */
 function buildIco(pngBuffers) {
     const count = pngBuffers.length;
     const header = Buffer.alloc(6);
-    header.writeUInt16LE(0, 0); // reserved
-    header.writeUInt16LE(1, 2); // type: icon
+    header.writeUInt16LE(0, 0);
+    header.writeUInt16LE(1, 2);
     header.writeUInt16LE(count, 4);
 
     const dirEntries = [];
@@ -42,10 +60,10 @@ function buildIco(pngBuffers) {
         const entry = Buffer.alloc(16);
         entry.writeUInt8(size >= 256 ? 0 : size, 0);
         entry.writeUInt8(size >= 256 ? 0 : size, 1);
-        entry.writeUInt8(0, 2); // color palette
-        entry.writeUInt8(0, 3); // reserved
-        entry.writeUInt16LE(1, 4); // color planes
-        entry.writeUInt16LE(32, 6); // bits per pixel
+        entry.writeUInt8(0, 2);
+        entry.writeUInt8(0, 3);
+        entry.writeUInt16LE(1, 4);
+        entry.writeUInt16LE(32, 6);
         entry.writeUInt32LE(buffer.length, 8);
         entry.writeUInt32LE(offset, 12);
         dirEntries.push(entry);
@@ -55,7 +73,7 @@ function buildIco(pngBuffers) {
     return Buffer.concat([header, ...dirEntries, ...pngBuffers.map((p) => p.buffer)]);
 }
 
-async function writeWebpWidths(input, outDir, slug, widths, quality = 80) {
+async function writeWebpWidths(input, outDir, slug, widths = WIDTHS) {
     ensureDir(outDir);
     const outputs = [];
     for (const width of widths) {
@@ -63,81 +81,33 @@ async function writeWebpWidths(input, outDir, slug, widths, quality = 80) {
         const info = await input
             .clone()
             .resize({ width, withoutEnlargement: true })
-            .webp({ quality })
+            .webp({ quality: QUALITY, effort: EFFORT })
             .toFile(outPath);
-        outputs.push({
-            file: path.relative(SITE_DIR, outPath).replace(/\\/g, '/'),
-            width: info.width,
-            height: info.height,
-        });
+        outputs.push(path.relative(SITE_DIR, outPath).replace(/\\/g, '/'));
+        console.log(`     -> ${outputs[outputs.length - 1]} (${info.width}x${info.height})`);
     }
     return outputs;
 }
 
-const EXPECTED_SINGLE = [
-    // Brand
-    { sourceKey: 'shujaa-logo', group: 'brand', slug: 'logo', isLogo: true },
-    { sourceKey: 'shujaa-favicon', group: 'brand', slug: 'favicon', isFavicon: true },
-    { sourceKey: 'ntsa-certified', group: 'brand', slug: 'ntsa-certified', optional: true },
+async function processFavicon(input) {
+    const icoSizes = [16, 32, 48];
+    const pngBuffers = [];
+    for (const size of icoSizes) {
+        const buf = await input.clone().resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toBuffer();
+        pngBuffers.push({ size, buffer: buf });
+        const pngOut = path.join(PUBLIC_DIR, `favicon-${size}x${size}.png`);
+        fs.writeFileSync(pngOut, buf);
+        console.log(`     -> public/favicon-${size}x${size}.png (${size}x${size})`);
+    }
 
-    // Training & support visuals
-    { sourceKey: 'theory-board', group: 'training', slug: 'theory-board', optional: true },
-    { sourceKey: 'driving-simulator', group: 'training', slug: 'driving-simulator', optional: true },
-    { sourceKey: 'defensive-driving', group: 'training', slug: 'defensive-driving', optional: true },
+    const applePath = path.join(PUBLIC_DIR, 'apple-touch-icon.png');
+    await input.clone().resize(180, 180, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toFile(applePath);
+    console.log('     -> public/apple-touch-icon.png (180x180)');
 
-    // Hero (1920, 960, 1600, 800)
-    { sourceKey: 'toyota-axio-hero', group: 'hero', slug: 'toyota-axio-hero', isHero: true },
-    { sourceKey: 'toyota-hiace-hero', group: 'hero', slug: 'toyota-hiace-hero', isHero: true },
-    { sourceKey: 'toyota-noah-hero', group: 'hero', slug: 'toyota-noah-hero', isHero: true },
-    { sourceKey: 'mazda-demio-hero', group: 'hero', slug: 'toyota-vitz-hero', isHero: true },
-    { sourceKey: 'isuzu-fsr-truck', group: 'hero', slug: 'isuzu-fsr', isHero: true },
-    { sourceKey: 'motorbike-clean-hero', group: 'hero', slug: 'motorbike-clean-hero', isHero: true },
-    { sourceKey: 'hero-courses', group: 'hero', slug: 'hero-courses', isHero: true, optional: true },
-    { sourceKey: 'hero-fees', group: 'hero', slug: 'hero-fees', isHero: true, optional: true },
-    { sourceKey: 'hero-endorsement', group: 'hero', slug: 'hero-endorsement', isHero: true, optional: true },
-    { sourceKey: 'hero-fleet', group: 'hero', slug: 'hero-fleet', isHero: true, optional: true },
-    { sourceKey: 'hero-enrol', group: 'hero', slug: 'hero-enrol', isHero: true, optional: true },
-    { sourceKey: 'hero-faq', group: 'hero', slug: 'hero-faq', isHero: true, optional: true },
-    { sourceKey: 'hero-contact', group: 'hero', slug: 'hero-contact', isHero: true, optional: true },
-
-    // Fleet - Cars
-    { sourceKey: 'toyota-axio', group: 'cars', slug: 'toyota-axio' },
-    { sourceKey: 'toyota-corolla', group: 'cars', slug: 'toyota-corolla' },
-    { sourceKey: 'toyota-feilder', group: 'cars', slug: 'toyota-fielder' },
-    { sourceKey: 'mazda-demio', group: 'cars', slug: 'toyota-vitz' },
-
-    // Fleet - Minivans
-    { sourceKey: 'toyota-hiace', group: 'minivans', slug: 'toyota-hiace' },
-    { sourceKey: 'toyota-noah', group: 'minivans', slug: 'toyota-noah' },
-
-    // Fleet - Mini lorries
-    { sourceKey: 'isuzu-npr-box-truck', group: 'mini-lorries', slug: 'isuzu-nkr' },
-
-    // Fleet - Trucks
-    { sourceKey: 'isuzu-fsr-truck', group: 'trucks', slug: 'isuzu-fsr' },
-    { sourceKey: 'isuzu-fvr-8-tonne-truck', group: 'trucks', slug: 'isuzu-fvr-tipper' },
-    { sourceKey: 'mitsubishi-fuso-fighter', group: 'trucks', slug: 'mitsubishi-fuso-fighter' },
-
-    // Fleet - Motorbikes
-    { sourceKey: 'tvs-hlx-150', group: 'motorbikes', slug: 'tvs-hlx-150' },
-    { sourceKey: 'bajaj-boxer-150', group: 'motorbikes', slug: 'motorbikes-group' },
-
-    // Fleet - Tuk-tuks
-    { sourceKey: 'shujaa-driving-school-tuk-tuk', group: 'tuk-tuks', slug: 'tuk-tuk' },
-    { sourceKey: 'electric-tuk-tuk-at-driving-school', group: 'tuk-tuks', slug: 'tuk-tuk-electric' },
-];
-
-const COLLAGES = [
-    { sourceKey: 'gallery-2', suffix: '' },
-    { sourceKey: 'gallery-1', suffix: '-b' },
-];
-
-const QUADRANT_SLUGS = [
-    { name: 'top-left', slug: 'isuzu-nkr-caution', row: 0, col: 0 },
-    { name: 'top-right', slug: 'mitsubishi-canter', row: 0, col: 1 },
-    { name: 'bottom-left', slug: 'toyota-dyna', row: 1, col: 0 },
-    { name: 'bottom-right', slug: 'hino-300', row: 1, col: 1 },
-];
+    const icoPath = path.join(PUBLIC_DIR, 'favicon.ico');
+    fs.writeFileSync(icoPath, buildIco(pngBuffers));
+    console.log('     -> public/favicon.ico (48x48)');
+}
 
 async function main() {
     if (!fs.existsSync(ASSETS_DIR)) {
@@ -145,163 +115,90 @@ async function main() {
         process.exit(1);
     }
 
-    const entries = fs.readdirSync(ASSETS_DIR, { withFileTypes: true });
-    const fileIndex = new Map();
-    const posterFiles = [];
-
-    for (const entry of entries) {
-        if (!entry.isFile()) continue;
-        const ext = path.extname(entry.name).toLowerCase();
-        if (!IMAGE_EXTS.has(ext)) continue;
-
-        if (/^whatsapp\s+image/i.test(entry.name)) {
-            posterFiles.push(entry.name);
-            continue;
-        }
-
-        const key = normalizeName(entry.name);
-        fileIndex.set(key, entry.name);
-    }
-
-    console.log('=== SHUJAA IMAGE PIPELINE REPORT ===');
-    console.log(`Assets directory: ${ASSETS_DIR}`);
-    console.log(`Source image files found: ${fileIndex.size + posterFiles.length}\n`);
-
+    const allowedFiles = new Set();
     const missing = [];
-    const heroDimensions = [];
+    const sourceFiles = fs.readdirSync(ASSETS_DIR, { withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => entry.name);
+    const sourceSet = new Set(sourceFiles);
 
-    // Copy WhatsApp reference posters if present
-    if (posterFiles.length > 0) {
-        const postersDir = path.join(PUBLIC_IMAGES_DIR, 'brand', 'posters');
-        ensureDir(postersDir);
-        for (const poster of posterFiles) {
-            fs.copyFileSync(path.join(ASSETS_DIR, poster), path.join(postersDir, poster));
-            console.log(`[POSTER] ${poster} -> public/images/brand/posters/${poster}`);
-        }
-    } else {
-        console.log('[POSTERS] No "WhatsApp Image ..." poster files found in assets/ (skipped).');
-    }
+    console.log('=== SHUJAA IMAGE PIPELINE (explicit map) ===');
+    console.log(`Assets directory: ${ASSETS_DIR}`);
+    console.log(`Mapped sources: ${SOURCE_MAP.length}\n`);
 
-    // Process single images
-    for (const item of EXPECTED_SINGLE) {
-        const filename = fileIndex.get(item.sourceKey);
-        if (!filename) {
-            missing.push({ key: item.sourceKey, slug: `${item.group}/${item.slug}`, optional: Boolean(item.optional) });
-            console.log(`[MISSING${item.optional ? ' (optional)' : ''}] Expected "${item.sourceKey}" -> ${item.group}/${item.slug}`);
+    for (const item of SOURCE_MAP) {
+        if (!sourceSet.has(item.source)) {
+            missing.push(item.source);
+            console.log(`[MISSING${item.optional ? ' (optional)' : ''}] ${item.source}`);
             continue;
         }
 
-        const srcPath = path.join(ASSETS_DIR, filename);
+        const srcPath = path.join(ASSETS_DIR, item.source);
         const img = sharp(srcPath);
         const meta = await img.metadata();
-        const outDir = path.join(PUBLIC_IMAGES_DIR, item.group);
+        console.log(`[OK] ${item.source} (${meta.width}x${meta.height})`);
 
-        let outputs = [];
-        if (item.isHero) {
-            outputs = [
-                ...(await writeWebpWidths(img, outDir, item.slug, [1920, 960], 78)),
-                ...(await writeWebpWidths(img, outDir, item.slug, [1600, 800], 80)),
-            ];
-            heroDimensions.push({
-                slug: item.slug,
-                source: filename,
-                width: meta.width,
-                height: meta.height,
-            });
-        } else {
-            outputs = await writeWebpWidths(img, outDir, item.slug, [1600, 800], 80);
-        }
-
-        if (item.isLogo) {
-            // Check corner pixel & alpha channel to see if logo has solid white background
-            const { data, info } = await img.clone().ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-            const topLeftAlpha = data[3];
-            const isTransparentBg = meta.hasAlpha && topLeftAlpha < 250;
-            console.log(`[LOGO CHECK] ${filename}: hasAlpha=${meta.hasAlpha}, topLeftRGBA=(${data[0]},${data[1]},${data[2]},${data[3]}), transparentBg=${isTransparentBg}`);
-
-            // Always create a trimmed logo version in brand/
-            const trimmedPath = path.join(outDir, 'logo-trimmed.png');
-            const trimmedWebpPath = path.join(outDir, 'logo-trimmed.webp');
-            await img.clone().trim({ threshold: 15 }).png().toFile(trimmedPath);
-            const trimmedInfo = await img.clone().trim({ threshold: 15 }).webp({ quality: 90 }).toFile(trimmedWebpPath);
-            outputs.push({
-                file: path.relative(SITE_DIR, trimmedWebpPath).replace(/\\/g, '/'),
-                width: trimmedInfo.width,
-                height: trimmedInfo.height,
-            });
-        }
-
-        if (item.isFavicon) {
-            const icoSizes = [16, 32, 48];
-            const pngBuffers = [];
-            for (const size of icoSizes) {
-                const buf = await img.clone().resize(size, size, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toBuffer();
-                pngBuffers.push({ size, buffer: buf });
-                const pngOut = path.join(PUBLIC_DIR, `favicon-${size}x${size}.png`);
-                fs.writeFileSync(pngOut, buf);
-                outputs.push({ file: `public/favicon-${size}x${size}.png`, width: size, height: size });
+        for (const output of item.outputs) {
+            const outDir = path.join(PUBLIC_IMAGES_DIR, output.group);
+            if (output.kind === 'favicon') {
+                await processFavicon(img);
+                continue;
             }
-            const applePath = path.join(PUBLIC_DIR, 'apple-touch-icon.png');
-            await img.clone().resize(180, 180, { fit: 'contain', background: { r: 255, g: 255, b: 255, alpha: 0 } }).png().toFile(applePath);
-            outputs.push({ file: 'public/apple-touch-icon.png', width: 180, height: 180 });
 
-            const icoPath = path.join(PUBLIC_DIR, 'favicon.ico');
-            fs.writeFileSync(icoPath, buildIco(pngBuffers));
-            outputs.push({ file: 'public/favicon.ico', width: 48, height: 48 });
-        }
+            if (output.kind === 'logo') {
+                await writeWebpWidths(img, outDir, output.slug);
+                allowedFiles.add(`images/${output.group}/${output.slug}-960.webp`);
+                allowedFiles.add(`images/${output.group}/${output.slug}-1920.webp`);
 
-        console.log(`[OK] ${filename} (${meta.width}x${meta.height})`);
-        for (const out of outputs) {
-            console.log(`     -> ${out.file} (${out.width}x${out.height})`);
+                const trimmedWebp = path.join(outDir, 'logo-trimmed.webp');
+                const trimmedInfo = await img.clone().trim({ threshold: 15 }).webp({ quality: 90, effort: EFFORT }).toFile(trimmedWebp);
+                console.log(`     -> ${path.relative(SITE_DIR, trimmedWebp).replace(/\\/g, '/')} (${trimmedInfo.width}x${trimmedInfo.height})`);
+                allowedFiles.add('images/brand/logo-trimmed.webp');
+                continue;
+            }
+
+            await writeWebpWidths(img, outDir, output.slug);
+            allowedFiles.add(`images/${output.group}/${output.slug}-960.webp`);
+            allowedFiles.add(`images/${output.group}/${output.slug}-1920.webp`);
         }
     }
 
-    // Process 2x2 collages
-    for (const collage of COLLAGES) {
-        const filename = fileIndex.get(collage.sourceKey);
-        if (!filename) {
-            missing.push({ key: collage.sourceKey, slug: `mini-lorries/*${collage.suffix}`, optional: false });
-            console.log(`[MISSING] Expected collage "${collage.sourceKey}"`);
-            continue;
-        }
-
-        const srcPath = path.join(ASSETS_DIR, filename);
-        const img = sharp(srcPath);
-        const meta = await img.metadata();
-        const halfW = Math.floor(meta.width / 2);
-        const halfH = Math.floor(meta.height / 2);
-        const inset = 10; // inset to avoid center white divider lines
-
-        console.log(`[COLLAGE] ${filename} (${meta.width}x${meta.height})`);
-        const outDir = path.join(PUBLIC_IMAGES_DIR, 'mini-lorries');
-
-        for (const q of QUADRANT_SLUGS) {
-            const left = q.col === 0 ? 0 : halfW + inset;
-            const top = q.row === 0 ? 0 : halfH + inset;
-            const width = q.col === 0 ? halfW - inset : meta.width - (halfW + inset);
-            const height = q.row === 0 ? halfH - inset : meta.height - (halfH + inset);
-
-            const cropped = img.clone().extract({ left, top, width, height });
-            const slug = `${q.slug}${collage.suffix}`;
-            const outputs = await writeWebpWidths(cropped, outDir, slug, [1600, 800], 80);
-            for (const out of outputs) {
-                console.log(`     -> ${out.file} (${out.width}x${out.height})`);
+    // Remove any generated file that is not on the explicit allowed list.
+    if (fs.existsSync(PUBLIC_IMAGES_DIR)) {
+        const removeFile = (filePath) => {
+            const rel = path.relative(path.join(SITE_DIR, 'public'), filePath).replace(/\\/g, '/');
+            if (!allowedFiles.has(rel)) {
+                fs.rmSync(filePath, { force: true });
+                console.log(`[DELETE] ${rel}`);
             }
-        }
-    }
+        };
+        const walk = (dir) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else if (entry.isFile()) removeFile(full);
+            }
+        };
+        walk(PUBLIC_IMAGES_DIR);
 
-    console.log('\n=== HERO SOURCE DIMENSIONS ===');
-    for (const h of heroDimensions) {
-        console.log(`${h.slug}: ${h.width}x${h.height} (source: ${h.source})`);
+        // Remove now-empty directories.
+        const removeEmptyDirs = (dir) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (entry.isDirectory()) {
+                    const full = path.join(dir, entry.name);
+                    removeEmptyDirs(full);
+                    if (fs.readdirSync(full).length === 0) fs.rmdirSync(full);
+                }
+            }
+        };
+        removeEmptyDirs(PUBLIC_IMAGES_DIR);
     }
 
     console.log('\n=== MISSING SUMMARY ===');
     if (missing.length === 0) {
         console.log('None.');
     } else {
-        for (const m of missing) {
-            console.log(`- ${m.key} (${m.slug})${m.optional ? ' [optional/disabled]' : ''}`);
-        }
+        for (const name of missing) console.log(`- ${name}`);
     }
 }
 

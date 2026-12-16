@@ -1,8 +1,8 @@
 <?php
 
 // Structured to map cleanly to a future `vehicles` database table.
-// Note: tuk-tuks, tvs-hlx-150, motorbikes-group, mitsubishi-fuso-fighter, and isuzu-fvr-tipper
-// are intentionally excluded from display until replaced with verified school photos.
+// Only vehicles with an allowed standalone source image in assets/ are listed.
+// mitsubishi-canter and hino-300 are omitted because their only sources are banned gallery collages.
 return [
     'grid' => [
         [
@@ -66,24 +66,6 @@ return [
             'image_slug' => 'minivans/toyota-noah',
             'width' => 1536,
             'height' => 1024,
-            'large' => false,
-        ],
-        [
-            'slug' => 'mitsubishi-canter',
-            'name' => 'Mitsubishi Canter',
-            'class' => 'Class C',
-            'image_slug' => 'mini-lorries/mitsubishi-canter',
-            'width' => 758,
-            'height' => 502,
-            'large' => false,
-        ],
-        [
-            'slug' => 'hino-300',
-            'name' => 'Hino 300',
-            'class' => 'Class C',
-            'image_slug' => 'mini-lorries/hino-300',
-            'width' => 758,
-            'height' => 502,
             'large' => false,
         ],
     ],
