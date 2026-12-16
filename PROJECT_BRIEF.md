@@ -110,18 +110,21 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 - [x] Renamed local branch to `main` (`git branch -M main`); remote left configured, no push
 - [x] Verified PHP `8.5.13` and Composer `2.11.3` in PowerShell
 - [x] Confirmed existing Laravel routes/controllers/views/configs/enquiry code/tests/Vite setup
+- [x] Rebuilt `site/scripts/optimize-images.mjs` into an explicit allowed-source map; generated only allowed WebP at `960`/`1920`, quality `84`, effort high, never upscale; deleted generated files not on the allowed list (committed `0621c62`)
+- [x] Removed `mitsubishi-canter` and `hino-300` from `config/fleet.php` because their only sources are banned gallery collages; reported missing, no substitution
+- [x] Added `config/page-heroes.php` and rewrote `<x-page-hero>` (960/1920 srcset, `sizes="100vw"`, eager, 220px mobile/340px desktop/420px tall option, solid `#0B3D20` overlay at 28%); used on courses, fees, endorsement, fleet, enrol, contact, faq (committed `d90098a`)
+- [x] Page-hero candidates exist in `assets/` (`hero-courses-1/3/4/5`, `hero-enrol-1/2/3`, `hero-fleet-1/2`) but visual approval is blocked in this environment because images cannot be displayed to the model; courses/enrol/fleet currently use temporary mapped vehicle fallbacks pending approval
+- [x] Updated home "Where are you starting from?" to wide + stacked panels, with Adding a class showing three photos (`toyota-corolla`, `isuzu-fsr`, `toyota-hiace`) (committed `c1e1334`)
+- [x] Converted `<x-enquiry-form>` to static-compatible Alpine WhatsApp validation/message flow for `/enrol` (full) and `/contact` (short); added optional `school.hidden.form_endpoint`; kept server-side enquiry routes/model/mailable unused by the export (committed `136b9b0`)
+- [x] `npm run build` passed; `php artisan test` passed (`7` tests, `53` assertions) after page-hero and form changes
 
 ## 4. Next Checklist
-- [ ] Rebuild `site/scripts/optimize-images.mjs` into an explicit allowed-source map; output only allowed WebP at `960`/`1920`, quality `84`, effort high, never upscale; delete generated files not on the allowed list
-- [ ] View every page-banner candidate and approved/rejected list; create `config/page-heroes.php` with explicit map and fallbacks
-- [ ] Update `<x-page-hero>` and use it on every page except Home; verify source widths and flag any under `1600px`
-- [ ] Update Stage 1 pages to final structure: home starting-from panels, courses page hero/how-you-train, fees photos+CTA, endorsement poster row, fleet grid only from existing allowed sources, enrol full form, contact short form, faq two-column, branded 404
-- [ ] Convert forms to static-compatible Alpine WhatsApp validation/message flow; keep server-side enquiry code unused; support optional `form_endpoint`
-- [ ] Polish pass: alt text, focus states, contrast on banners, lazy loading, unique meta
-- [ ] Add static export command/export to `site/dist`, copy build/images/favicons/fonts, ensure `APP_URL`-based canonical/sitemap/OG/JSON-LD, add root `wrangler.jsonc`, commit export folder
-- [ ] Run `npm run build` and tests; serve `site/dist` statically; check all routes/404, no localhost links, no `#` nav except skip link, no `0791`
-- [ ] View every image used on every page; confirm no phone number other than `0713 636 664`; screenshot all required pages at `1366px` and `375px`; report pass/fail with two specific observations each
-- [ ] Update this brief’s Done/Next checklist and image map with final statuses; commit; do not push
+- [ ] Visually approve/reject every page-banner candidate and every image used on every page; this is blocked until image viewing is available — do not claim visual checks were done
+- [ ] Finish Stage 1 details: fees table small class photos + CTA band, endorsement poster-style three-photo row + highlighted NTSA total, FAQ two-column intro/WhatsApp + accordion, enrol/contact layout polish, and remove remaining pure-white page sections
+- [ ] Polish pass: alt text, focus states, contrast on banners, lazy loading below the fold, unique meta per page
+- [ ] Add static export command/export to `site/dist`, copy `public/build`, allowed WebP, favicons and fonts; ensure canonical/sitemap/OG/JSON-LD use `APP_URL` never localhost; add root `wrangler.jsonc`; commit export folder
+- [ ] Confirm `assets\`, `.env`, `database\database.sqlite` are gitignored/untracked via `git ls-files | Select-String -Pattern "\.env|\.sqlite|^assets"` and report result
+- [ ] Serve `site/dist` statically; check all routes/404, no localhost links, no `#` nav except skip link, no `0791`; screenshot all required pages at `1366px` and `375px`; update this brief; commit; do not push
 
 ## 5. Image Map
 
