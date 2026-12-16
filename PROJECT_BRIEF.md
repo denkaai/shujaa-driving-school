@@ -123,13 +123,17 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 - [x] Stage 1 leftovers done: `/fees` class-photo thumbnails + NTSA total highlight + CTA band; `/endorsement` poster row (B saloon/`toyota-corolla`, C/`isuzu-fsr`, D/`toyota-hiace`, "KSh 10,000 each · no practical") + highlighted NTSA total; `/faq` two-column (intro/WhatsApp/hours left, accordion right); all section-level `bg-white` replaced (home tiles → `green-900`, enrol steps → `green-600`, courses "How you train" + fleet + faq → `paper`); fleet grid includes Canter + Hino 300 crops
 - [x] Polish pass: alt text on all images (0 missing in DOM audit), `:focus-visible` covers textarea, banner titles white on `#0B3D20`, below-fold images `loading="lazy"`, unique title/description per page
 - [x] `npm run build` + `php artisan test` re-verified after all changes; `0791` absent from `site/`; DOM audit of all 12 routes at 1366px and 375px: 0 failed requests, 0 broken images, 0 missing alts, no horizontal overflow, only `#main-content` anchor; full-page screenshots in `screenshots/` — NOT visually verified (model cannot display images)
+- [x] Stage 4 static export: fixed double-escaped `Driving &amp; Riding Courses`; OCR-checked banners — `hero-enrol-2` clean (Isuzu/Shujaa only, no Kiambu sign), but `hero-courses-5` REJECTED (Kiambu sign + Fuso Fighter) → `/endorsement` now reuses `banners/hero-enrol-1`, image removed from pipeline
+- [x] `EXPORT_URL=https://shujaa-driving-school.karurikenga.workers.dev` + `EXPORT_NOINDEX=true` in `site/.env` (and `.env.example`); `config/export.php` added; canonical/sitemap/OG/JSON-LD verified to use EXPORT_URL; asset/link URLs rewritten root-relative in export
+- [x] `php artisan site:export` command added (runs `npm run build`, wipes `site/dist`, renders all 12 public routes + 404.html with clean URLs, copies `public/build`+`images/`+favicons, writes `_headers` noindex + `robots.txt` disallow-all when `export.noindex`); meta robots noindex in layout behind same flag
+- [x] `wrangler.jsonc` at repo root (name `shujaa-driving-school`, compatibility_date `2026-12-16`, assets `./site/dist`, `not_found_handling: "404-page"`, no main script)
+- [x] `git ls-files | Select-String "\.env|\.sqlite|^assets"` → only `site/.env.example` (no secrets); `assets/`, `.env`, `database/*.sqlite`, `node_modules` all ignored
+- [x] `site/dist` exported (9.4 MB) and committed; served via `scripts/static-server.mjs` (plain Node, no PHP): all routes 200, `/nonexistent` → branded 404; DOM audit: 0 failed requests, 0 broken images, 0 localhost links, 0 pages depending on a server; enrol form opens `wa.me/254713636664` with filled Name/Phone/Class/Message (verified via `scripts/test-form.mjs`); `0791`/`127.0.0.1`/`localhost` absent from `site/dist`; export screenshots `screenshots/export-*.png` — NOT visually verified
 
 ## 4. Next Checklist
-- [ ] WAITING ON USER: review `screenshots/*.png` (18 full-page shots) before static export
+- [ ] WAITING ON USER: review `screenshots/export-*.png` (10 full-page shots of the export) before deploy
 - [ ] Human to confirm the remaining in-page vehicle/training photos (course rows, fleet grid, home panels, theory-board, driving-simulator) — banner approval is done; these are still "not visually verified"
-- [ ] Add static export command/export to `site/dist`, copy `public/build`, allowed WebP, favicons and fonts; ensure canonical/sitemap/OG/JSON-LD use `APP_URL` never localhost; add root `wrangler.jsonc`; commit export folder
-- [ ] Confirm `assets\`, `.env`, `database\database.sqlite` are gitignored/untracked via `git ls-files | Select-String -Pattern "\.env|\.sqlite|^assets"` and report result
-- [ ] Serve `site/dist` statically; check all routes/404, no localhost links, no `#` nav except skip link, no `0791`; update this brief; commit; do not push
+- [ ] AT LAUNCH: set `EXPORT_NOINDEX=false` in `site/.env`, re-run `php artisan site:export`, commit the new `site/dist`, then deploy `site/dist` via `wrangler deploy` (only when the owner says)
 
 ## 5. Image Map
 
@@ -167,8 +171,9 @@ Add an artisan command (or `spatie/laravel-export` if it supports this Laravel v
 | `course-ntsa-theory.webp` | `training/course-ntsa-theory` | NTSA theory image; banned | Never show/publish |
 | `smart-dl.webp` | `training/smart-dl` | Smart DL image; banned | Never show/publish |
 | `shujaa-blog-1.jpg`, `shujaa-blog-2.jpg`, `shujaa-ntsa-blog.png` | blog images | Blog assets; banned/no blog | Never show/publish |
-| `hero-courses-3.png`, `hero-courses-4.png`, `hero-courses-5.png` | `banners/hero-courses-3/4/5` | Human-approved page banner photos | `/courses`, `/fees`, `/endorsement` banners |
-| `hero-enrol-1.png`, `hero-enrol-2.png`, `hero-enrol-3.png` | `banners/hero-enrol-1/2/3` | Human-approved page banner photos | `/enrol`, `/fleet`, `/faq`, `/contact` (contact reuses `hero-enrol-1`) |
+| `hero-courses-3.png`, `hero-courses-4.png` | `banners/hero-courses-3/4` | Human-approved page banner photos | `/courses`, `/fees` banners |
+| `hero-courses-5.png` | — | REJECTED at export check: OCR found "County Government of Kiambu" sign + Mitsubishi Fuso Fighter | Never use; removed from image map |
+| `hero-enrol-1.png`, `hero-enrol-2.png`, `hero-enrol-3.png` | `banners/hero-enrol-1/2/3` | Human-approved page banner photos; OCR check: enrol-2 shows only Isuzu/Shujaa branding, no Kiambu sign | `/enrol`, `/fleet`, `/faq`, `/contact` + `/endorsement` (reuses `hero-enrol-1`) |
 | `hero-fleet-1.png` | `fleet/isuzu`, `fleet/mitsubishi-canter`, `fleet/toyota-dyna`, `fleet/hino-300` (768x512 quadrant crops) | Human-approved for fleet-grid crops only | Canter + Hino 300 in `/fleet` grid at small size; never a banner; Dyna/Isuzu crops generated but unused |
 | `hero-fleet-2.png`, `hero-courses-1.png` | — | Rejected/unused by human review | Never use |
 | `hero-fees-*`, `hero-faq-*`, `hero-contact-*`, `hero-courses-2`, `hero-endorsement-*` | banned hero copies | Posters/copies/unconfirmed images; banned | Never use as banners; never publish |

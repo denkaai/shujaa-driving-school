@@ -44,7 +44,7 @@ const SOURCE_MAP = [
     // Human-approved page banner photos (assets/hero-courses-3/4/5, hero-enrol-1/2/3).
     { source: 'hero-courses-3.png', outputs: [{ group: 'banners', slug: 'hero-courses-3' }] },
     { source: 'hero-courses-4.png', outputs: [{ group: 'banners', slug: 'hero-courses-4' }] },
-    { source: 'hero-courses-5.png', outputs: [{ group: 'banners', slug: 'hero-courses-5' }] },
+    // hero-courses-5.png intentionally NOT mapped: rejected (Kiambu sign + Fuso Fighter).
     { source: 'hero-enrol-1.png', outputs: [{ group: 'banners', slug: 'hero-enrol-1' }] },
     { source: 'hero-enrol-2.png', outputs: [{ group: 'banners', slug: 'hero-enrol-2' }] },
     { source: 'hero-enrol-3.png', outputs: [{ group: 'banners', slug: 'hero-enrol-3' }] },

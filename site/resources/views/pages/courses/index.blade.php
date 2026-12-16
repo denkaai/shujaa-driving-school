@@ -6,7 +6,7 @@
 @section('content')
     <x-page-hero
         page="courses"
-        title="Driving &amp; Riding Courses"
+        title="Driving & Riding Courses"
         subtitle="NTSA-approved practical and theory training in Thika. Pick a class to see full details."
     />
 
